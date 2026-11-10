@@ -14,7 +14,10 @@ Ao longo do certificado, cada curso traz um projeto de fim de curso para três e
 
 ## Estrutura do pipeline
 
+<img src="assets/pace/Pace.png" width="100" align="left">
+
 Cada projeto segue o framework **PACE** (*Plan, Analyze, Construct, Execute*) e é dividido em três etapas:
+<br clear="left">
 
 | Etapa | Curso | O que é feito |
 |---|---|---|
@@ -34,6 +37,7 @@ Cada etapa termina com um **resumo executivo**, que corresponde a uma página do
 │   └── README.md
 ├── 02-waze-churn-de-usuarios/
 ├── 03-automatidata-tarifas-taxi-nyc/
+├── assets/pace/       # ícones do framework PACE
 └── requirements.txt
 ```
 
