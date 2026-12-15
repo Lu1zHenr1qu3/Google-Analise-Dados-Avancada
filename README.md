@@ -43,7 +43,7 @@ Em vez disso, **fundi os projetos de cada empresa em um único pipeline contínu
 - Contas não verificadas têm alcance **significativamente maior** (p ≈ 2,6e-120).
 - Regressão logística prevê `verified_status` com **67% de acurácia**.
 
-📓 [Notebook](01-tiktok-classificacao-de-alegacoes/notebooks/tiktok_pipeline_integrado.ipynb) · 📄 [Relatório](01-tiktok-classificacao-de-alegacoes/reports/relatorio_executivo_tiktok.pdf) · 📄 [Regressão](01-tiktok-classificacao-de-alegacoes/reports/relatorio_executivo_tiktok_regressao.pdf)
+📓 [Notebook](01-tiktok-classificacao-de-alegacoes/notebooks/tiktok_pipeline_integrado.ipynb) · 📄 [Relatório (4 páginas)](01-tiktok-classificacao-de-alegacoes/reports/relatorio_executivo_tiktok.pdf)
 <br clear="right">
 
 ### 🚗 [02 · Waze — Churn de usuários](02-waze-churn-de-usuarios/)
@@ -58,7 +58,7 @@ Em vez disso, **fundi os projetos de cada empresa em um único pipeline contínu
 - O dispositivo **não** faz diferença (p ≈ 0,14).
 - Logística: acurácia **82%**, mas recall de churn **~9%** — `activity_days` domina.
 
-📓 [Notebook](02-waze-churn-de-usuarios/notebooks/waze_pipeline_integrado.ipynb) · 📄 [Relatório](02-waze-churn-de-usuarios/reports/relatorio_executivo_waze.pdf) · 📄 [Regressão](02-waze-churn-de-usuarios/reports/relatorio_executivo_waze_regressao.pdf)
+📓 [Notebook](02-waze-churn-de-usuarios/notebooks/waze_pipeline_integrado.ipynb) · 📄 [Relatório (4 páginas)](02-waze-churn-de-usuarios/reports/relatorio_executivo_waze.pdf)
 <br clear="right">
 
 ### 🚕 [03 · Automatidata — Tarifas de táxi em NYC](03-automatidata-tarifas-taxi-nyc/)
@@ -73,7 +73,7 @@ Em vez disso, **fundi os projetos de cada empresa em um único pipeline contínu
 - Pagamentos com cartão têm tarifa **maior** (p ≈ 6,8e-12).
 - Regressão linear múltipla: **R² ≈ 0,87** e **MAE ≈ US$ 2,13** no teste.
 
-📓 [Notebook](03-automatidata-tarifas-taxi-nyc/notebooks/automatidata_pipeline_integrado.ipynb) · 📄 [Relatório](03-automatidata-tarifas-taxi-nyc/reports/relatorio_executivo_automatidata.pdf)
+📓 [Notebook](03-automatidata-tarifas-taxi-nyc/notebooks/automatidata_pipeline_integrado.ipynb) · 📄 [Relatório (4 páginas)](03-automatidata-tarifas-taxi-nyc/reports/relatorio_executivo_automatidata.pdf)
 <br clear="right">
 
 ---
@@ -124,7 +124,7 @@ Todos os projetos seguem o framework **PACE** (*Plan, Analyze, Construct, Execut
 ├── 01-tiktok-classificacao-de-alegacoes/
 │   ├── data/              # conjunto de dados
 │   ├── notebooks/         # pipeline integrado (já executado)
-│   ├── reports/           # relatórios executivos (etapas 1–3 + regressão)
+│   ├── reports/           # relatório executivo (4 páginas: inspeção → regressão)
 │   ├── images/            # gráficos exportados pelo notebook
 │   └── README.md          # documentação completa do projeto
 ├── 02-waze-churn-de-usuarios/

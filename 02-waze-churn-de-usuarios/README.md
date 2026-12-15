@@ -2,7 +2,7 @@
 
 > Pipeline integrado de análise de dados que une os projetos de fim de curso do Waze no **Certificado Profissional Google Advanced Data Analytics** (Coursera).
 
-**📓 [Notebook completo](notebooks/waze_pipeline_integrado.ipynb)** · **📄 [Relatório (etapas 1–3)](reports/relatorio_executivo_waze.pdf)** · **📄 [Relatório (regressão)](reports/relatorio_executivo_waze_regressao.pdf)** · **🗂️ [Dados](data/waze_dataset.csv)**
+**📓 [Notebook completo](notebooks/waze_pipeline_integrado.ipynb)** · **📄 [Relatório executivo (4 páginas)](reports/relatorio_executivo_waze.pdf)** · **🗂️ [Dados](data/waze_dataset.csv)**
 
 ---
 
@@ -53,7 +53,7 @@ O objetivo final do projeto é um **modelo de machine learning que preveja quais
 
 <img src="../assets/pace/Pace.png" width="80" align="left">
 
-Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*Plan, Analyze, Construct, Execute*) e termina com um resumo executivo. Esse resumo corresponde a uma página do [relatório](reports/relatorio_executivo_waze.pdf).
+Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*Plan, Analyze, Construct, Execute*) e termina com um resumo executivo. O [relatório](reports/relatorio_executivo_waze.pdf) tem **4 páginas** (uma por etapa, incluindo a regressão).
 <br clear="left">
 
 | Etapa | Curso | Pergunta | Técnicas |
@@ -182,7 +182,11 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 
 **Resultados (teste):** acurácia **0,82** · churn precision **0,52** · churn recall **0,09**.
 
-📄 [Relatório executivo da regressão](reports/relatorio_executivo_waze_regressao.pdf)
+<details open>
+<summary><b>📄 Slide do relatório — Etapa 4</b></summary>
+<br>
+<img src="reports/slides/etapa4.png" width="700">
+</details>
 
 ---
 
@@ -224,9 +228,8 @@ jupyter notebook notebooks/waze_pipeline_integrado.ipynb
 ├── data/waze_dataset.csv
 ├── notebooks/waze_pipeline_integrado.ipynb   # pipeline completo, já executado
 ├── reports/
-│   ├── relatorio_executivo_waze.pdf          # etapas 1–3
-│   ├── relatorio_executivo_waze_regressao.pdf
-│   └── slides/etapa1-3.png
+│   ├── relatorio_executivo_waze.pdf          # 4 páginas (inspeção → regressão)
+│   └── slides/etapa1-4.png
 └── images/                                   # gráficos exportados pelo notebook
 ```
 

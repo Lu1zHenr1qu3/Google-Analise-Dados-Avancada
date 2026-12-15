@@ -2,7 +2,7 @@
 
 > Pipeline integrado de análise de dados que une os projetos de fim de curso do TikTok no **Certificado Profissional Google Advanced Data Analytics** (Coursera).
 
-**📓 [Notebook completo](notebooks/tiktok_pipeline_integrado.ipynb)** · **📄 [Relatório (etapas 1–3)](reports/relatorio_executivo_tiktok.pdf)** · **📄 [Relatório (regressão)](reports/relatorio_executivo_tiktok_regressao.pdf)** · **🗂️ [Dados](data/tiktok_dataset.csv)**
+**📓 [Notebook completo](notebooks/tiktok_pipeline_integrado.ipynb)** · **📄 [Relatório executivo (4 páginas)](reports/relatorio_executivo_tiktok.pdf)** · **🗂️ [Dados](data/tiktok_dataset.csv)**
 
 ---
 
@@ -50,7 +50,7 @@ A equipe de dados do TikTok quer construir um **modelo de machine learning que c
 
 <img src="../assets/pace/Pace.png" width="80" align="left">
 
-Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*Plan, Analyze, Construct, Execute*) e termina com um resumo executivo. Esse resumo corresponde a uma página do [relatório](reports/relatorio_executivo_tiktok.pdf).
+Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*Plan, Analyze, Construct, Execute*) e termina com um resumo executivo. O [relatório](reports/relatorio_executivo_tiktok.pdf) tem **4 páginas** (uma por etapa, incluindo a regressão).
 <br clear="left">
 
 | Etapa | Curso | Pergunta | Técnicas |
@@ -174,7 +174,11 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 
 O preditor com maior coeficiente positivo foi `claim_status_opinion`: vídeos de opinião elevam a chance de o autor ser verificado — alinhado às etapas anteriores.
 
-📄 [Relatório executivo da regressão](reports/relatorio_executivo_tiktok_regressao.pdf)
+<details open>
+<summary><b>📄 Slide do relatório — Etapa 4</b></summary>
+<br>
+<img src="reports/slides/etapa4.png" width="700">
+</details>
 
 ---
 
@@ -198,7 +202,7 @@ O preditor com maior coeficiente positivo foi `claim_status_opinion`: vídeos de
 
 ## 🚀 Próximas etapas (em andamento no certificado)
 
-- [ ] **Etapa 4 — Análise de regressão:** regressão logística sobre `verified_status`.
+- [x] **Etapa 4 — Análise de regressão:** regressão logística sobre `verified_status`.
 - [ ] **Etapa 5 — Machine learning:** classificador alegação × opinião (Random Forest / XGBoost).
 
 ---
@@ -217,8 +221,8 @@ jupyter notebook notebooks/tiktok_pipeline_integrado.ipynb
 ├── data/tiktok_dataset.csv
 ├── notebooks/tiktok_pipeline_integrado.ipynb   # pipeline completo, já executado
 ├── reports/
-│   ├── relatorio_executivo_tiktok.pdf          # 1 página por etapa
-│   └── slides/etapa1-3.png                     # páginas do relatório em imagem
+│   ├── relatorio_executivo_tiktok.pdf          # 4 páginas (inspeção → regressão)
+│   └── slides/etapa1-4.png                     # páginas do relatório em imagem
 └── images/                                     # gráficos exportados pelo notebook
 ```
 
