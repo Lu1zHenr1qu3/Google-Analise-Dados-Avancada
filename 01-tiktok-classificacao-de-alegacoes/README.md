@@ -1,8 +1,8 @@
 # 🎵 TikTok — Classificação de Alegações vs. Opiniões
 
-> Pipeline integrado de análise de dados que une os três projetos de fim de curso do TikTok no **Certificado Profissional Google Advanced Data Analytics** (Coursera).
+> Pipeline integrado de análise de dados que une os projetos de fim de curso do TikTok no **Certificado Profissional Google Advanced Data Analytics** (Coursera).
 
-**📓 [Notebook completo](notebooks/tiktok_pipeline_integrado.ipynb)** · **📄 [Relatório executivo (PDF)](reports/relatorio_executivo_tiktok.pdf)** · **🗂️ [Dados](data/tiktok_dataset.csv)**
+**📓 [Notebook completo](notebooks/tiktok_pipeline_integrado.ipynb)** · **📄 [Relatório (etapas 1–3)](reports/relatorio_executivo_tiktok.pdf)** · **📄 [Relatório (regressão)](reports/relatorio_executivo_tiktok_regressao.pdf)** · **🗂️ [Dados](data/tiktok_dataset.csv)**
 
 ---
 
@@ -12,6 +12,7 @@
 - **O engajamento é o sinal mais forte de que um vídeo contém uma alegação.** Alegações têm em média **~501 mil visualizações**, contra **~5 mil** das opiniões (~100x). Nenhuma opinião passa de 10 mil visualizações.
 - Autores **banidos** ou **em revisão** concentram alegações e têm engajamento muito maior que autores ativos.
 - O teste t mostrou que vídeos de contas **não verificadas** têm alcance **significativamente maior** que os de contas verificadas: **t = 25,5; p ≈ 2,6 × 10⁻¹²⁰**.
+- A **regressão logística** prevê `verified_status` com **67% de acurácia** (precision/recall ponderados ~69%/67%); `claim_status = opinion` é o preditor mais forte.
 - **Recomendação:** priorizar no monitoramento preventivo os vídeos de contas não verificadas e usar as métricas de engajamento, `verified_status` e `author_ban_status` como atributos do futuro classificador.
 
 ---
@@ -57,6 +58,7 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 | **1 · Inspeção** | Fundamentos da Ciência de Dados | Como os dados estão organizados e quais variáveis se relacionam com `claim_status`? | `info`/`describe`, `groupby` + `agg`, engenharia de atributos |
 | **2 · EDA** | Vá Além dos Números | Como as variáveis se distribuem e o que distingue alegações de opiniões? | Box plots, histogramas, dispersão, detecção de outliers |
 | **3 · Estatística** | O Poder da Estatística | O alcance difere entre contas verificadas e não verificadas? | Estatística descritiva, teste t de Welch |
+| **4 · Regressão** | Análise de Regressão | Dá para prever se o autor é verificado a partir do vídeo? | Regressão logística, upsample, matriz de confusão |
 
 ---
 
@@ -148,6 +150,34 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 
 ---
 
+## 4️⃣ Etapa 4 — Regressão logística
+
+**Pergunta de negócio:** quais características de vídeo estão associadas a `verified_status`?
+
+**O que foi feito**
+- Tratamento de nulos e outliers (IQR) em curtidas/comentários.
+- Upsample da classe `verified` (~6% → equilíbrio 50/50).
+- Remoção de `video_like_count` por multicolinearidade com `video_view_count` (~0,86).
+- `LogisticRegression` com one-hot de `claim_status` e `author_ban_status`.
+
+![Correlação das métricas](images/tiktok_correlacao_regressao.png)
+
+![Matriz de confusão](images/tiktok_matriz_confusao_regressao.png)
+
+**Resultados (teste)**
+
+| Classe | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| verified | 0,74 | 0,52 | 0,61 |
+| not verified | 0,63 | 0,82 | 0,71 |
+| **accuracy** |  |  | **0,67** |
+
+O preditor com maior coeficiente positivo foi `claim_status_opinion`: vídeos de opinião elevam a chance de o autor ser verificado — alinhado às etapas anteriores.
+
+📄 [Relatório executivo da regressão](reports/relatorio_executivo_tiktok_regressao.pdf)
+
+---
+
 ## ✅ Conclusão integrada
 
 | Etapa | Principal achado |
@@ -155,13 +185,14 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 | 1 · Inspeção | Classes equilibradas; alegações têm ~100x mais visualizações; autores banidos concentram alegações. |
 | 2 · EDA | O engajamento separa visualmente as classes; usuários verificados publicam mais opiniões; 298 linhas sem dados. |
 | 3 · Estatística | O status de verificação está associado ao alcance de forma significativa (p ≈ 0). |
+| 4 · Regressão | Logística prevê `verified_status` com 67% de acurácia; opinião é o sinal mais forte. |
 
-**A história que os dados contam:** o engajamento é o sinal mais forte de que um vídeo contém uma alegação (Etapas 1 e 2). Esse engajamento não se distribui ao acaso entre os criadores: o status de verificação está ligado a ele (Etapa 3).
+**A história que os dados contam:** o engajamento é o sinal mais forte de que um vídeo contém uma alegação (Etapas 1 e 2). Esse engajamento não se distribui ao acaso entre os criadores: o status de verificação está ligado a ele (Etapas 3 e 4).
 
 **Recomendações**
 1. **Moderação:** dar atenção especial a vídeos de contas não verificadas, cujo alcance médio é ~3x maior.
 2. **Modelagem:** usar como atributos candidatos as contagens e taxas de engajamento, `verified_status` e `author_ban_status`, e tratar explicitamente as 298 linhas sem dados.
-3. **Próximo passo:** construir uma regressão logística sobre `verified_status` para entender o comportamento desse grupo antes do classificador final.
+3. **Próximo passo:** ensembles (Random Forest / XGBoost) para o classificador final claim vs. opinion.
 
 **Limitações:** os dados permitem conclusões sobre **autores** banidos, não sobre **vídeos** banidos. Associação não implica causalidade.
 

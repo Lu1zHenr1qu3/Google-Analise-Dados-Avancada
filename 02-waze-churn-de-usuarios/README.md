@@ -1,8 +1,8 @@
 # 🚗 Waze — Churn (cancelamento) de Usuários
 
-> Pipeline integrado de análise de dados que une os três projetos de fim de curso do Waze no **Certificado Profissional Google Advanced Data Analytics** (Coursera).
+> Pipeline integrado de análise de dados que une os projetos de fim de curso do Waze no **Certificado Profissional Google Advanced Data Analytics** (Coursera).
 
-**📓 [Notebook completo](notebooks/waze_pipeline_integrado.ipynb)** · **📄 [Relatório executivo (PDF)](reports/relatorio_executivo_waze.pdf)** · **🗂️ [Dados](data/waze_dataset.csv)**
+**📓 [Notebook completo](notebooks/waze_pipeline_integrado.ipynb)** · **📄 [Relatório (etapas 1–3)](reports/relatorio_executivo_waze.pdf)** · **📄 [Relatório (regressão)](reports/relatorio_executivo_waze_regressao.pdf)** · **🗂️ [Dados](data/waze_dataset.csv)**
 
 ---
 
@@ -12,6 +12,7 @@
 - **Quem cancela dirige muito, mas em poucos dias.** O usuário cancelado mediano dirige **~698 km por dia de condução**, cerca de **240%** do usuário retido (~290 km), e usa o app em **menos da metade dos dias**.
 - **A frequência de uso protege contra o churn:** **40%** de quem não dirigiu nenhum dia cancelou, contra **0%** de quem dirigiu 30 dias.
 - **O dispositivo não importa.** A taxa de churn é igual em iPhone e Android, e o teste t não encontrou diferença no número de viagens (**t = 1,46; p ≈ 0,143**).
+- A **regressão logística** atinge **82% de acurácia**, mas o **recall de churn é ~9%** — muitos cancelamentos passam despercebidos; `activity_days` é o preditor dominante.
 - **Recomendação:** investigar o perfil dos "super motoristas" (possivelmente profissionais) e focar o modelo de churn em atributos de **padrão de uso**, não de plataforma.
 
 ---
@@ -60,6 +61,7 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 | **1 · Inspeção** | Fundamentos da Ciência de Dados | Os dados estão completos? Como retidos e cancelados se diferenciam? | Análise de nulos, medianas por grupo, engenharia de atributos |
 | **2 · EDA** | Vá Além dos Números | Quais comportamentos se associam ao churn? Os dados são consistentes? | Box plots, histogramas, taxa de churn por faixa, validação de regras, imputação de outliers |
 | **3 · Estatística** | O Poder da Estatística | O número médio de viagens difere entre iPhone e Android? | Estatística descritiva, teste t de Welch |
+| **4 · Regressão** | Análise de Regressão | Quais variáveis predizem o churn? | Regressão logística, coeficientes, recall |
 
 ---
 
@@ -163,6 +165,27 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 
 ---
 
+## 4️⃣ Etapa 4 — Regressão logística (churn)
+
+**Pergunta de negócio:** quais variáveis predizem se o usuário vai cancelar?
+
+**O que foi feito**
+- Drop dos 700 rótulos ausentes; imputação de outliers no p95; feature `professional_driver`.
+- Remoção de `sessions` e `driving_days` por multicolinearidade.
+- `LogisticRegression` com `stratify` no split (classe desbalanceada).
+
+![Correlação](images/waze_correlacao_regressao.png)
+
+![Importância das features](images/waze_importancia_features.png)
+
+![Matriz de confusão](images/waze_matriz_confusao_regressao.png)
+
+**Resultados (teste):** acurácia **0,82** · churn precision **0,52** · churn recall **0,09**.
+
+📄 [Relatório executivo da regressão](reports/relatorio_executivo_waze_regressao.pdf)
+
+---
+
 ## ✅ Conclusão integrada
 
 | Etapa | Principal achado |
@@ -170,18 +193,19 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 | 1 · Inspeção | 18% de churn; nulos aleatórios; cancelados dirigem ~698 km por dia de condução (~240% dos retidos). |
 | 2 · EDA | O churn cresce com km por dia e cai com a frequência de uso; há inconsistências entre variáveis de dias e uma concentração suspeita de sessões no último mês. |
 | 3 · Estatística | O dispositivo não afeta o número de viagens (p ≈ 0,14). |
+| 4 · Regressão | `activity_days` domina; recall de churn ~9% — baseline interpretável, mas insuficiente sozinho. |
 
-**A história que os dados contam:** o churn do Waze **não é uma questão de plataforma**. A proporção de cancelados e o volume de viagens são iguais em iPhone e Android (Etapas 1 e 3). O que diferencia quem cancela é o **padrão de uso**: usuários que dirigem distâncias muito longas em poucos dias cancelam mais, e usuários frequentes quase nunca cancelam (Etapas 1 e 2).
+**A história que os dados contam:** o churn do Waze **não é uma questão de plataforma**. A proporção de cancelados e o volume de viagens são iguais em iPhone e Android (Etapas 1 e 3). O que diferencia quem cancela é o **padrão de uso**: usuários que dirigem distâncias muito longas em poucos dias cancelam mais, e usuários frequentes quase nunca cancelam (Etapas 1, 2 e 4).
 
 **Recomendações**
 1. **Coletar mais dados sobre os "super motoristas"**: o motivo de dirigirem tanto pode ser o mesmo pelo qual o app não os atende.
 2. **Esclarecer com a equipe do Waze** as inconsistências entre `sessions`, `activity_days` e `driving_days` e a concentração de sessões no último mês.
-3. **Modelagem:** usar `km_per_driving_day`, `driving_days`, `activity_days` e `percent_sessions_in_last_month` como atributos candidatos; `device` tem baixo valor preditivo.
-4. Realizar **testes t adicionais** em outras variáveis.
+3. **Modelagem:** usar `activity_days`, `km_per_driving_day` e `professional_driver` como atributos candidatos; `device` tem baixo valor preditivo.
+4. **Próximo passo:** Random Forest / XGBoost para melhorar o recall de churn.
 
 ## 🚀 Próximas etapas (em andamento no certificado)
 
-- [ ] **Etapa 4 — Análise de regressão:** regressão logística binomial para estimar a probabilidade de churn.
+- [x] **Etapa 4 — Análise de regressão:** regressão logística binomial para estimar a probabilidade de churn.
 - [ ] **Etapa 5 — Machine learning:** Random Forest / XGBoost sobre `df_modelagem`.
 
 ---
@@ -200,11 +224,12 @@ jupyter notebook notebooks/waze_pipeline_integrado.ipynb
 ├── data/waze_dataset.csv
 ├── notebooks/waze_pipeline_integrado.ipynb   # pipeline completo, já executado
 ├── reports/
-│   ├── relatorio_executivo_waze.pdf          # 1 página por etapa
-│   └── slides/etapa1-3.png                   # páginas do relatório em imagem
+│   ├── relatorio_executivo_waze.pdf          # etapas 1–3
+│   ├── relatorio_executivo_waze_regressao.pdf
+│   └── slides/etapa1-3.png
 └── images/                                   # gráficos exportados pelo notebook
 ```
 
-**Ferramentas:** Python · pandas · NumPy · Matplotlib · Seaborn · SciPy · Jupyter
+**Ferramentas:** Python · pandas · NumPy · Matplotlib · Seaborn · SciPy · scikit-learn · Jupyter
 
 [⬅️ Voltar ao portfólio](../README.md)
