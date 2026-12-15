@@ -1,6 +1,6 @@
 # 🚕 Automatidata — Tarifas de Táxi em Nova York (NYC TLC)
 
-> Pipeline integrado de análise de dados que une os três projetos de fim de curso da Automatidata no **Certificado Profissional Google Advanced Data Analytics** (Coursera).
+> Pipeline integrado de análise de dados que une os projetos de fim de curso da Automatidata no **Certificado Profissional Google Advanced Data Analytics** (Coursera).
 
 **📓 [Notebook completo](notebooks/automatidata_pipeline_integrado.ipynb)** · **📄 [Relatório executivo (PDF)](reports/relatorio_executivo_automatidata.pdf)** · **🗂️ [Dados](data/2017_Yellow_Taxi_Trip_Data.csv)**
 
@@ -16,6 +16,7 @@
 - **A distância explica a maior parte da tarifa**: a relação entre distância e valor total é quase linear, com uma faixa fixa de ~52 a 70 USD para o aeroporto JFK.
 - **Sazonalidade:** o volume cai no **verão** (jul–set) e em **fevereiro**; **quinta-feira** é o dia de maior receita.
 - **Teste A/B:** quem paga com **cartão** paga tarifa média maior (**13,43 USD**) do que quem paga em **dinheiro** (**12,21 USD**), com **t = 6,87; p ≈ 6,8 × 10⁻¹²**.
+- A **regressão linear múltipla** estima a tarifa **antes da corrida** com **R² ≈ 0,87** no teste e **MAE ≈ US$ 2,13**, usando médias por rota e horário de pico.
 - **Recomendação:** remover as corridas de distância 0 antes da modelagem e incentivar pagamentos com cartão para aumentar a receita dos motoristas.
 
 ---
@@ -62,6 +63,7 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 | **1 · Inspeção** | Fundamentos da Ciência de Dados | Quais variáveis preveem a tarifa? Há valores incomuns? | Ordenação, filtros, `groupby`, análise por tipo de pagamento |
 | **2 · EDA** | Vá Além dos Números | Como as corridas se distribuem no tempo e no espaço? Que outliers tratar? | Box plots, séries por mês e dia, simulação, dispersão |
 | **3 · Teste A/B** | O Poder da Estatística | Quem paga com cartão paga tarifas maiores? | Estatística descritiva, teste t de Welch |
+| **4 · Regressão** | Análise de Regressão | Dá para estimar a tarifa antes da corrida? | Regressão linear múltipla, R², resíduos |
 
 ---
 
@@ -161,6 +163,31 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 
 ---
 
+## 4️⃣ Etapa 4 — Regressão linear múltipla
+
+**Pergunta de negócio:** dá para estimar `fare_amount` **antes** da corrida?
+
+**O que foi feito**
+- Cap de outliers em tarifa/duração (fator IQR × 6).
+- Engenharia de `mean_distance` e `mean_duration` por par PU→DO (disponíveis no dispatch).
+- Indicador `rush_hour` (dias úteis, 6–10h ou 16–20h).
+- `LinearRegression` com features padronizadas.
+
+![mean_duration × fare](images/automatidata_mean_duration_vs_fare.png)
+
+![Resíduos](images/automatidata_residuos_regressao.png)
+
+**Resultados**
+
+| Split | R² | MAE | RMSE |
+|---|---:|---:|---:|
+| Treino | 0,840 | 2,19 | 4,23 |
+| Teste | **0,868** | **2,13** | 3,79 |
+
+`mean_distance` e `mean_duration` dominam os coeficientes; a faixa de US$ 52 (JFK / Ratecode 2) permanece visível nos resíduos.
+
+---
+
 ## ✅ Conclusão integrada
 
 | Etapa | Principal achado |
@@ -168,18 +195,19 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 | 1 · Inspeção | `trip_distance` e `total_amount` são as variáveis-chave; a gorjeta só é registrada no cartão; há totais negativos e corridas de 0 milha. |
 | 2 · EDA | A relação entre distância e valor é quase linear; há sazonalidade clara; recomenda-se remover as corridas de distância 0. |
 | 3 · Teste A/B | O pagamento com cartão está associado a uma tarifa média significativamente maior (p ≈ 7 × 10⁻¹²). |
+| 4 · Regressão | R² ≈ 0,87 com médias por rota + rush hour — baseline sólido para a tarifa pré-corrida. |
 
-**A história que os dados contam:** a tarifa de uma corrida é explicada principalmente pela **distância** (Etapas 1 e 2). Mas a **forma de pagamento** também está associada ao valor, tanto pela gorjeta (Etapa 1) quanto pela própria tarifa (Etapa 3).
+**A história que os dados contam:** a tarifa de uma corrida é explicada principalmente pela **distância/duração** (Etapas 1, 2 e 4). A **forma de pagamento** também está associada ao valor (Etapas 1 e 3).
 
 **Recomendações**
 1. **Limpeza:** remover as corridas de distância 0, os totais negativos, as durações impossíveis e as corridas com 0 passageiro.
-2. **Modelagem:** usar como atributos candidatos `trip_distance`, `trip_duration_min`, `RatecodeID`, horário, dia e mês da corrida e as zonas de embarque e desembarque.
+2. **Modelagem:** usar a tarifa estimada e `RatecodeID` (JFK) como inputs do próximo modelo de ML.
 3. **Negócio:** incentivar o pagamento com cartão.
 4. **Dados:** confirmar com a TLC que a amostra representa bem a base completa.
 
 ## 🚀 Próximas etapas (em andamento no certificado)
 
-- [ ] **Etapa 4 — Análise de regressão:** regressão linear múltipla para prever `fare_amount` antes da corrida.
+- [x] **Etapa 4 — Análise de regressão:** regressão linear múltipla para prever `fare_amount` antes da corrida.
 - [ ] **Etapa 5 — Machine learning:** modelo para prever se o cliente dará uma gorjeta generosa.
 
 ---
@@ -198,11 +226,11 @@ jupyter notebook notebooks/automatidata_pipeline_integrado.ipynb
 ├── data/2017_Yellow_Taxi_Trip_Data.csv
 ├── notebooks/automatidata_pipeline_integrado.ipynb   # pipeline completo, já executado
 ├── reports/
-│   ├── relatorio_executivo_automatidata.pdf          # 1 página por etapa
-│   └── slides/etapa1-3.png                           # páginas do relatório em imagem
+│   ├── relatorio_executivo_automatidata.pdf          # etapas 1–3
+│   └── slides/etapa1-3.png
 └── images/                                           # gráficos exportados pelo notebook
 ```
 
-**Ferramentas:** Python · pandas · NumPy · Matplotlib · Seaborn · SciPy · Jupyter
+**Ferramentas:** Python · pandas · NumPy · Matplotlib · Seaborn · SciPy · scikit-learn · Jupyter
 
 [⬅️ Voltar ao portfólio](../README.md)
