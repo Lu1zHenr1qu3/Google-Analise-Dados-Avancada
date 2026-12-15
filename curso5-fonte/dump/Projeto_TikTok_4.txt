@@ -1,0 +1,686 @@
+# NOTEBOOK: Projeto_TikTok_4.ipynb
+
+===== CELL 1 [markdown] =====
+# **Projeto TikTok**
+**Curso 4 - Análise de Regressão: Simplificando relações complexas de dados**
+
+===== CELL 2 [code] =====
+import numpy as np
+import pandas as pd
+import platform
+import statsmodels
+print('Python version: ', platform.python_version())
+print('numpy version: ', np.__version__)
+print('pandas version: ', pd.__version__)
+print('statsmodels version: ', statsmodels.__version__)
+
+===== CELL 3 [markdown] =====
+Você é um profissional de dados no TikTok. A equipe de dados está trabalhando para construir um modelo de aprendizado de máquina que possa ser usado para determinar se um vídeo contém uma alegação (*claim*) ou se expressa uma opinião (*opinion*). Com um modelo de previsão bem-sucedido, o TikTok pode reduzir o acúmulo de denúncias de usuários e priorizá-las com mais eficiência.
+
+A equipe está cada vez mais próxima de concluir o projeto, tendo finalizado um plano de ação inicial, o trabalho inicial de codificação em Python, a EDA (Análise Exploratória de Dados) e o teste de hipóteses.
+
+A equipe do TikTok revisou os resultados do teste de hipóteses. A líder de operações do TikTok, Maika Abadi, está interessada em entender como diferentes variáveis estão associadas ao fato de um usuário ser verificado ou não. Anteriormente, a equipe de dados observou que se um usuário é verificado, ele tem muito mais probabilidade de postar opiniões. Agora, a equipe decidiu explorar como prever o status de verificado para ajudá-los a entender como as características do vídeo se relacionam com os usuários verificados. Portanto, foi solicitado que você realize uma regressão logística usando o status de verificado (*verified status*) como a variável de resultado. Os resultados poderão ser usados para informar o modelo final relacionado à previsão de se um vídeo é uma alegação ou uma opinião.
+
+Um notebook foi estruturado e preparado para ajudá-lo neste projeto. Por favor, complete as seguintes questões.
+
+===== CELL 4 [markdown] =====
+# **Projeto de Fim de Curso 4: Modelagem de Regressão**
+
+Nesta atividade, você construirá um modelo de regressão logística em Python. Como você aprendeu, a regressão logística ajuda a estimar a probabilidade de um resultado. Para profissionais de ciência de dados, essa é uma habilidade útil porque permite considerar mais de uma variável em relação à variável que você está medindo. Isso abre caminho para uma análise muito mais robusta e flexível.
+
+<br/>
+
+**O objetivo** deste projeto é demonstrar conhecimento em EDA e modelos de regressão.
+
+**A meta** é construir um modelo de regressão logística e avaliar seu desempenho.
+<br/>
+
+*Esta atividade possui três partes:*
+
+**Parte 1:** EDA e Verificação das Suposições do Modelo
+* Quais são alguns dos objetivos da EDA antes de construir um modelo de regressão logística?
+
+**Parte 2:** Construção e Avaliação do Modelo
+* Quais recursos você se vê utilizando ao concluir esta etapa?
+
+**Parte 3:** Interpretação dos Resultados do Modelo
+* Quais insights principais surgiram do(s) seu(s) modelo(s)?
+* Quais recomendações de negócios você propõe com base nos modelos construídos?
+
+Siga as instruções e responda às perguntas abaixo para concluir a atividade. Em seguida, você preencherá um resumo executivo usando as perguntas listadas no Documento de Estratégia PACE.
+
+Certifique-se de concluir esta atividade antes de prosseguir. O próximo item do curso fornecerá um modelo exemplar preenchido para você comparar com o seu próprio trabalho.
+
+===== CELL 5 [markdown] =====
+# **Construir um modelo de regressão**
+
+===== CELL 6 [markdown] =====
+<img src="images/Pace.png" width="100" height="100" align=left>
+
+# **Estágios PACE**
+
+===== CELL 7 [markdown] =====
+Ao longo destes notebooks de projeto, você verá referências à estrutura de resolução de problemas PACE. Os seguintes componentes do notebook estão rotulados com a respectiva etapa do PACE: Planejar (*Plan*), Analisar (*Analyze*), Construir (*Construct*) e Executar (*Execute*).
+
+===== CELL 8 [markdown] =====
+<img src="images/Plan.png" width="100
+
+===== CELL 9 [markdown] =====
+### **Tarefa 1. Importações e carregamento**
+Importe os dados e os pacotes necessários para construir modelos de regressão.
+
+===== CELL 10 [code] =====
+# Import packages for data manipulation
+### YOUR CODE HERE ###
+import pandas as pd
+import numpy as np
+
+# Import packages for data visualization
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Import packages for data preprocessing
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+from sklearn.utils import resample
+
+# Import packages for data modeling
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+
+===== CELL 11 [markdown] =====
+Carregue o conjunto de dados do TikTok.
+
+**Nota:** Como mostrado nesta célula, o conjunto de dados foi carregado automaticamente para você. Não é necessário baixar o arquivo .csv ou fornecer mais códigos para acessar o conjunto de dados e prosseguir. Continue com a atividade completando as instruções seguintes.
+
+===== CELL 12 [code] =====
+# Load dataset into dataframe
+df = pd.read_csv("tiktok_dataset.csv")
+
+===== CELL 13 [markdown] =====
+<img src="images/Analyze.png" width="100" height="100" align=left>
+
+## **PACE: Analisar**
+
+Considere as perguntas em seu Documento de Estratégia PACE para refletir sobre a etapa de Análise.
+
+Nesta etapa, considere a seguinte pergunta para formular sua resposta em texto:
+
+* Quais são alguns dos objetivos da EDA antes de construir um modelo de regressão logística?
+
+===== CELL 14 [markdown] =====
+==> INSIRA SUA RESPOSTA AQUI
+
+===== CELL 15 [markdown] =====
+### **Tarefa 2a. Explorar os dados com EDA**
+
+Analise os dados e verifique/trate valores ausentes e duplicados.
+
+===== CELL 16 [markdown] =====
+Inspecione as primeiras cinco linhas do dataframe.
+
+===== CELL 17 [code] =====
+# Display first few rows
+### YOUR CODE HERE ###
+df.head()
+
+===== CELL 18 [markdown] =====
+Obtenha a quantidade de linhas e colunas no conjunto de dados.
+
+===== CELL 19 [code] =====
+# Get number of rows and columns
+### YOUR CODE HERE ###
+df.shape
+
+===== CELL 20 [markdown] =====
+Obtenha os tipos de dados das colunas.
+
+===== CELL 21 [code] =====
+# Get data types of columns
+### YOUR CODE HERE ###
+df.dtypes
+
+===== CELL 22 [markdown] =====
+Obtenha informações básicas sobre o conjunto de dados.
+
+===== CELL 23 [code] =====
+# Get basic information
+### YOUR CODE HERE ###
+df.info()
+
+===== CELL 24 [markdown] =====
+Gere estatísticas descritivas básicas sobre o conjunto de dados.
+
+===== CELL 25 [code] =====
+# Generate basic descriptive stats
+### YOUR CODE HERE ###
+df.describe()
+
+===== CELL 26 [markdown] =====
+Verifique e trate valores ausentes.
+
+===== CELL 27 [code] =====
+# Check for missing values
+### YOUR CODE HERE ###
+df.isna().sum()
+
+===== CELL 28 [code] =====
+# Drop rows with missing values
+### YOUR CODE HERE ###
+df = df.dropna(axis=0)
+
+===== CELL 29 [code] =====
+# Display first few rows after handling missing values
+### YOUR CODE HERE ###
+df
+
+===== CELL 30 [markdown] =====
+Verifique e trate valores duplicados.
+
+===== CELL 31 [code] =====
+# Check for duplicates
+### YOUR CODE HERE ###
+df.duplicated().sum()
+
+===== CELL 32 [markdown] =====
+Verifique e trate valores atípicos (*outliers*).
+
+===== CELL 33 [code] =====
+# Create a boxplot to visualize distribution of `video_duration_sec`
+### YOUR CODE HERE ###
+plt.figure(figsize=(6,2))
+plt.title('Boxplot to detect outliers for video_duration_sec', fontsize=12)
+sns.boxplot(x=df["video_duration_sec"])
+plt.show()
+
+===== CELL 34 [code] =====
+# Create a boxplot to visualize distribution of `video_view_count`
+### YOUR CODE HERE ###
+plt.figure(figsize=(6,2))
+plt.title("Boxplot to detect outliers for video_view_count", fontsize=12)
+sns.boxplot(x=df["video_view_count"])
+
+===== CELL 35 [code] =====
+# Create a boxplot to visualize distribution of `video_like_count`
+### YOUR CODE HERE ###
+plt.figure(figsize=(6,2))
+plt.title('Boxplot to detect outliers for video_like_count', fontsize = 12)
+sns.boxplot(x=df["video_like_count"])
+
+===== CELL 36 [code] =====
+# Create a boxplot to visualize distribution of `video_comment_count`
+### YOUR CODE HERE ###
+plt.figure(figsize=(6,2))
+plt.title("Boxplot to detect outliers for video_comment_count", fontsize=12)
+sns.boxplot(x=df["video_comment_count"])
+
+===== CELL 37 [code] =====
+# Check for and handle outliers for video_like_count
+### YOUR CODE HERE ###
+percentile25 = df["video_like_count"].quantile(0.25)
+percentile75 = df["video_like_count"].quantile(0.75)
+
+iqr = percentile75 - percentile25
+upper_limit = percentile75 + 1.5 * iqr
+
+df.loc[df["video_like_count"] > upper_limit, "video_like_count"] = upper_limit
+
+===== CELL 38 [code] =====
+# Check for and handle outliers for video_comment_count
+### YOUR CODE HERE ###
+percentile25 = df["video_comment_count"].quantile(0.25)
+percentile75 = df["video_comment_count"].quantile(0.75)
+
+iqr = percentile75 - percentile25
+upper_limit = percentile75 + 1.5 * iqr
+
+df.loc[df["video_comment_count"] > upper_limit, "video_comment_count"] = upper_limit
+
+===== CELL 39 [markdown] =====
+Verifique o equilíbrio de classes da variável alvo. Lembre-se de que o objetivo é prever se o usuário de uma determinada postagem é verificado ou não verificado.
+
+===== CELL 40 [code] =====
+# Check class balance
+### YOUR CODE HERE ###
+df['verified_status'].value_counts(normalize=True)
+
+===== CELL 41 [markdown] =====
+Aproximadamente 94,2% do conjunto de dados representa vídeos postados por contas não verificadas e 5,8% representa vídeos de contas verificadas. Portanto, a variável de resultado está bastante desbalanceada.
+
+===== CELL 42 [markdown] =====
+Utilize amostragem (resampling) para criar equilíbrio de classes na variável de resultado, se necessário.
+
+===== CELL 43 [code] =====
+# Use resampling to create class balance in the outcome variable, if needed
+
+# Identify data points from majority and minority classes
+### YOUR CODE HERE ###
+df_majority = df[df['verified_status'] == "not verified"]
+df_minority = df[df['verified_status'] == "verified"]
+
+# Upsample the minority class (which is "verified")
+### YOUR CODE HERE ###
+df_minority_upsampled = resample(df_minority,
+                                 replace=True,
+                                 n_samples=len(df_majority),
+                                 random_state=0)
+
+# Combine majority class with upsampled minority class
+### YOUR CODE HERE ###
+df_upsampled = pd.concat([df_majority, df_minority_upsampled]).reset_index(drop=True)
+
+# Display new class counts
+### YOUR CODE HERE ###
+df_upsampled['verified_status'].value_counts()
+
+===== CELL 44 [markdown] =====
+Obtenha a extensão média do texto de transcrição do vídeo (`video_transcription_text`) para vídeos postados por contas verificadas e para vídeos postados por contas não verificadas.
+
+===== CELL 45 [code] =====
+# Get the average `video_transcription_text` length for claims and the average `video_transcription_text` length for opinions
+### YOUR CODE HERE ###
+
+df_upsampled[["verified_status", "video_transcription_text"]].groupby(by= "verified_status")[["video_transcription_text"]].agg(func=lambda array: np.mean([len(text) for text in array]))
+
+===== CELL 46 [markdown] =====
+Extraia o comprimento de cada `video_transcription_text` e adicione como uma nova coluna no dataframe, para que possa ser utilizada como uma característica potencial no modelo.
+
+===== CELL 47 [code] =====
+# Extract the length of each `video_transcription_text` and add this as a column to the dataframe
+### YOUR CODE HERE ###
+df_upsampled['text_length'] = df_upsampled["video_transcription_text"].apply(func=lambda text: len(text))
+
+===== CELL 48 [code] =====
+# Display first few rows of dataframe after adding new column
+### YOUR CODE HERE ###
+df_upsampled.head()
+
+===== CELL 49 [markdown] =====
+Visualize a distribuição do comprimento de `video_transcription_text` para vídeos postados por contas verificadas e não verificadas.
+
+===== CELL 50 [code] =====
+# Visualize the distribution of `video_transcription_text` length for videos posted by verified accounts and videos posted by unverified accounts
+# Create two histograms in one plot
+### YOUR CODE HERE ###
+sns.histplot(data=df_upsampled, stat="count", multiple="stack", x="text_length", kde=False, palette="pastel", hue="verified_status", element = "bars", legend=True)
+
+plt.xlabel("video_transcription_text length (number of characters)")
+plt.ylabel("Count")
+plt.title("Distribution of video_transcription_text length for videos posted by verified accounts and videos posted by unverified accounts")
+plt.show()
+
+===== CELL 51 [markdown] =====
+### **Tarefa 2b. Examinar correlações**
+
+===== CELL 52 [markdown] =====
+A seguir, gere uma matriz de correlação para ajudar a determinar as variáveis mais correlacionadas.
+
+===== CELL 53 [code] =====
+# Code a correlation matrix to help determine most correlated variables
+### YOUR CODE HERE ###
+df_upsampled.corr(numeric_only=True)
+
+===== CELL 54 [markdown] =====
+Visualize um mapa de calor (heatmap) de correlação dos dados.
+
+===== CELL 55 [code] =====
+# Create a heatmap to visualize how correlated variables are
+### YOUR CODE HERE ###
+plt.figure(figsize=(8,6))
+sns.heatmap(df_upsampled[["video_duration_sec", "claim_status", "author_ban_status", "video_view_count",
+                    "video_like_count", "video_share_count", "video_download_count", "video_comment_count", "text_length"]]
+            .corr(numeric_only=True),
+            annot=True,
+            cmap="crest")
+plt.title("Heatmap of the dataset")
+
+===== CELL 56 [markdown] =====
+Uma das premissas do modelo para a regressão logística é a ausência de multicolinearidade severa entre as variáveis preditoras. Leve isso em consideração ao examinar o mapa de calor e escolher quais características manter.
+
+**Pergunta:** Quais variáveis se mostram correlacionadas no mapa de calor?
+
+===== CELL 57 [markdown] =====
+<img src="images/Construct.png" width="100" height="100" align=left>
+
+## **PACE: Construir**
+
+Após a análise e derivação das variáveis com relações próximas, é hora de começar a construir o modelo. Considere as perguntas no seu Documento de Estratégia PACE para refletir sobre a etapa de Construção.
+
+===== CELL 58 [markdown] =====
+### **Tarefa 3a. Selecionar variáveis**
+
+===== CELL 59 [markdown] =====
+Defina suas variáveis Y e X.
+
+===== CELL 60 [markdown] =====
+Selecione a variável de resultado (target).
+
+===== CELL 61 [code] =====
+# Select outcome variable
+### YOUR CODE HERE ###
+y = df_upsampled['verified_status']
+
+===== CELL 62 [markdown] =====
+Selecione as variáveis explicativas (features).
+
+===== CELL 63 [code] =====
+# Select features
+### YOUR CODE HERE ###
+X = df_upsampled[["video_duration_sec", "claim_status", "author_ban_status", "video_view_count", "video_share_count", "video_download_count", "video_comment_count"]]
+
+# Display first few rows of features dataframe
+### YOUR CODE HERE ###
+X.head()
+
+===== CELL 64 [markdown] =====
+### **Tarefa 3b. Divisão de treino e teste**
+
+===== CELL 65 [markdown] =====
+Divida os dados em conjuntos de treinamento e teste.
+
+===== CELL 66 [code] =====
+# Split the data into training and testing sets
+### YOUR CODE HERE ###
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)
+
+===== CELL 67 [markdown] =====
+Confirme se as dimensões dos conjuntos de treinamento e teste estão alinhadas.
+
+===== CELL 68 [code] =====
+# Get shape of each training and testing set
+### YOUR CODE HERE ###
+X_train.shape, X_test.shape, y_train.shape, y_test.shape
+
+===== CELL 69 [markdown] =====
+### **Tarefa 3c. Codificar variáveis**
+
+===== CELL 70 [markdown] =====
+Verifique os tipos de dados das variáveis preditoras.
+
+===== CELL 71 [code] =====
+# Check data types
+### YOUR CODE HERE ###
+X_train.dtypes
+
+===== CELL 72 [code] =====
+# Get unique values in `claim_status`
+### YOUR CODE HERE ###
+X_train["claim_status"].unique()
+
+===== CELL 73 [code] =====
+# Get unique values in `author_ban_status`
+### YOUR CODE HERE ###
+X_train["author_ban_status"].unique()
+
+===== CELL 74 [markdown] =====
+Como mostrado acima, as variáveis `claim_status` e `author_ban_status` são atualmente do tipo `object`. Para funcionar com as implementações de modelos do `sklearn`, essas variáveis categóricas precisarão ser convertidas em numéricas. Uma maneira de fazer isso é por meio da codificação *one-hot encoding*.
+
+Codifique as variáveis categóricas no conjunto de treinamento utilizando um método adequado.
+
+===== CELL 75 [code] =====
+# Select the training features that needs to be encoded
+### YOUR CODE HERE ###
+X_train_to_encode = X_train[["claim_status", "author_ban_status"]]
+# Display first few rows
+### YOUR CODE HERE ###
+X_train_to_encode.head()
+
+===== CELL 76 [code] =====
+# Set up an encoder for one-hot encoding the categorical features
+### YOUR CODE HERE ###
+X_encoder = OneHotEncoder(drop="first", sparse_output=False)
+
+===== CELL 77 [code] =====
+# Fit and transform the training features using the encoder
+### YOUR CODE HERE ###
+X_train_to_encode = X_encoder.fit_transform(X_train_to_encode)
+
+===== CELL 78 [code] =====
+# Get feature names from encoder
+### YOUR CODE HERE ###
+X_encoder.get_feature_names_out()
+
+===== CELL 79 [code] =====
+# Display first few rows of encoded training features
+### YOUR CODE HERE ###
+X_train_to_encode
+
+===== CELL 80 [code] =====
+# Place encoded training features (which is currently an array) into a dataframe
+### YOUR CODE HERE ###
+
+X_test_encoded_df = pd.DataFrame(data=X_train_to_encode, columns = X_encoder.get_feature_names_out())
+# Display first few rows
+### YOUR CODE HERE ###
+X_test_encoded_df.head()
+
+===== CELL 81 [code] =====
+# Display first few rows of `X_train` with `claim_status` and `author_ban_status` columns dropped (since these features are being transformed to numeric)
+### YOUR CODE HERE ###
+X_test.drop(columns = ["claim_status", "author_ban_status"]).head()
+
+===== CELL 82 [code] =====
+# Concatenate `X_train` and `X_train_encoded_df` to form the final dataframe for training data (`X_train_final`)
+# Note: Using `.reset_index(drop=True)` to reset the index in X_train after dropping `claim_status` and `author_ban_status`,
+# so that the indices align with those in `X_train_encoded_df` and `count_df`
+### YOUR CODE HERE ###
+X_train_final = pd.concat([X_train.drop(columns=["claim_status", "author_ban_status"]).reset_index(drop=True), X_test_encoded_df], axis=1)
+
+# Display first few rows
+X_train_final.head()
+
+===== CELL 83 [markdown] =====
+Verifique o tipo de dados da variável de resultado.
+
+===== CELL 84 [code] =====
+# Check data type of outcome variable
+### YOUR CODE HERE ###
+y_train.dtypes
+
+===== CELL 85 [code] =====
+# Get unique values of outcome variable
+### YOUR CODE HERE ###
+y_train.unique()
+
+===== CELL 86 [markdown] =====
+Como mostrado acima, a variável de resultado é atualmente do tipo `object`. O *one-hot encoding* pode ser usado para tornar esta variável numérica.
+
+Codifique os valores categóricos da variável de resultado no conjunto de treinamento utilizando um método apropriado.
+
+===== CELL 87 [code] =====
+# Set up an encoder for one-hot encoding the categorical outcome variable
+### YOUR CODE HERE ###
+y_encoder = OneHotEncoder(drop="first", sparse_output=False)
+
+===== CELL 88 [code] =====
+# Encode the training outcome variable
+# Notes:
+#   - Adjusting the shape of `y_train` before passing into `.fit_transform()`, since it takes in 2D array
+#   - Using `.ravel()` to flatten the array returned by `.fit_transform()`, so that it can be used later to train the model
+### YOUR CODE HERE ###
+y_train_final = y_encoder.fit_transform(y_train.values.reshape(-1,1)).ravel()
+# Display the encoded training outcome variable
+### YOUR CODE HERE ###
+y_train_final
+
+===== CELL 89 [markdown] =====
+### **Tarefa 3d. Construção do modelo**
+
+===== CELL 90 [markdown] =====
+Construa o modelo e ajuste-o (fit) ao conjunto de treinamento.
+
+===== CELL 91 [code] =====
+# Construct a logistic regression model and fit it to the training set
+### YOUR CODE HERE ###
+
+log_clf = LogisticRegression(random_state=0, max_iter=800).fit(X_train_final, y_train_final)
+
+===== CELL 92 [markdown] =====
+<img src="images/Execute.png" width="100" height="100" align=left>
+
+## **PACE: Executar**
+
+Considere as perguntas no seu Documento de Estratégia PACE para refletir sobre a etapa de Execução.
+
+===== CELL 93 [markdown] =====
+### **Tarefa 4a. Resultados e avaliação**
+
+Avalie o seu modelo.
+
+===== CELL 94 [markdown] =====
+Codifique as características categóricas no conjunto de teste utilizando um método apropriado.
+
+===== CELL 95 [code] =====
+# Select the testing features that needs to be encoded
+### YOUR CODE HERE ###
+X_test_to_encode = X_test[["claim_status", "author_ban_status"]]
+
+# Display first few rows
+### YOUR CODE HERE ###
+X_test_to_encode.head()
+
+===== CELL 96 [code] =====
+# Transform the testing features using the encoder
+### YOUR CODE HERE ###
+X_test_encoded = X_encoder.transform(X_test_to_encode)
+
+# Display first few rows of encoded testing features
+### YOUR CODE HERE ###
+X_test_encoded
+
+===== CELL 97 [code] =====
+# Place encoded testing features (which is currently an array) into a dataframe
+### YOUR CODE HERE ###
+X_test_encoded_df = pd.DataFrame(data=X_test_encoded, columns=X_encoder.get_feature_names_out())
+
+# Display first few rows
+### YOUR CODE HERE ###
+X_test_encoded_df.head()
+
+===== CELL 98 [code] =====
+# Display first few rows of `X_test` with `claim_status` and `author_ban_status` columns dropped (since these features are being transformed to numeric)
+### YOUR CODE HERE ###
+X_test.drop(columns = ["claim_status", "author_ban_status"]).head()
+
+===== CELL 99 [code] =====
+# Concatenate `X_test` and `X_test_encoded_df` to form the final dataframe for training data (`X_test_final`)
+# Note: Using `.reset_index(drop=True)` to reset the index in X_test after dropping `claim_status`, and `author_ban_status`,
+# so that the indices align with those in `X_test_encoded_df` and `test_count_df`
+### YOUR CODE HERE ###
+
+X_test_final = pd.concat([X_test.drop(columns=["claim_status", "author_ban_status"]).reset_index(drop=True), X_test_encoded_df], axis = 1)
+# Display first few rows
+### YOUR CODE HERE ###
+X_test_final.head()
+
+===== CELL 100 [markdown] =====
+Teste o modelo de regressão logística. Utilize o modelo para fazer previsões no conjunto de teste codificado.
+
+===== CELL 101 [code] =====
+# Use the logistic regression model to get predictions on the encoded testing set
+### YOUR CODE HERE ###
+y_pred = log_clf.predict(X_test_final)
+
+===== CELL 102 [markdown] =====
+Exiba as previsões obtidas no conjunto de teste codificado.
+
+===== CELL 103 [code] =====
+# Display the predictions on the encoded testing set
+### YOUR CODE HERE ###
+y_pred
+
+===== CELL 104 [markdown] =====
+Exiba os rótulos reais do conjunto de teste.
+
+===== CELL 105 [code] =====
+# Display the true labels of the testing set
+### YOUR CODE HERE ###
+y_test
+
+===== CELL 106 [markdown] =====
+Codifique os rótulos reais do conjunto de teste para que possam ser comparados com as previsões.
+
+===== CELL 107 [code] =====
+# Encode the testing outcome variable
+# Notes:
+#   - Adjusting the shape of `y_test` before passing into `.transform()`, since it takes in 2D array
+#   - Using `.ravel()` to flatten the array returned by `.transform()`, so that it can be used later to compare with predictions
+### YOUR CODE HERE ###
+y_test_final = y_encoder.transform(y_test.values.reshape(-1,1)).ravel()
+
+# Display the encoded testing outcome variable
+y_test_final
+
+===== CELL 108 [markdown] =====
+Confirme novamente se as dimensões dos conjuntos de treinamento e teste estão alinhadas, já que novas características foram adicionadas.
+
+===== CELL 109 [code] =====
+# Get shape of each training and testing set
+### YOUR CODE HERE ###
+y_train_final.shape, y_train_final.shape, X_test_final.shape, y_test_final.shape
+
+===== CELL 110 [markdown] =====
+### **Tarefa 4b. Visualizar os resultados do modelo**
+
+===== CELL 111 [markdown] =====
+Crie uma matriz de confusão para visualizar os resultados do modelo de regressão logística.
+
+===== CELL 112 [code] =====
+# Compute values for confusion matrix
+log_cm = confusion_matrix(y_test_final, y_pred, labels=log_clf.classes_)
+
+# Create display of confusion matrix
+log_disp = ConfusionMatrixDisplay(confusion_matrix=log_cm, display_labels=log_clf.classes_)
+
+# Plot confusion matrix
+log_disp.plot()
+
+# Display plot
+plt.show()
+
+===== CELL 113 [markdown] =====
+Crie um relatório de classificação (*classification report*) que inclua métricas de precisão (*precision*), revocação (*recall*), pontuação F1 (*f1-score*) e acurácia para avaliar o desempenho do modelo de regressão logística.
+
+===== CELL 114 [code] =====
+# Create a classification report
+### YOUR CODE HERE ###
+target_labels = ["verified", "not verified"]
+print(classification_report(y_test_final, y_pred, target_names=target_labels))
+
+===== CELL 115 [markdown] =====
+### **Tarefa 4c. Interpretar os coeficientes do modelo**
+
+===== CELL 116 [code] =====
+# Get the feature names from the model and the model coefficients (which represent log-odds ratios)
+# Place into a DataFrame for readability
+### YOUR CODE HERE ###
+# Get the feature names from the model and the model coefficients (which represent log-odds ratios)
+# Place into a DataFrame for readability
+pd.DataFrame(data={"Feature Name":log_clf.feature_names_in_, "Model Coefficient":log_clf.coef_[0]})
+
+===== CELL 117 [markdown] =====
+### **Tarefa 4d. Conclusão**
+
+1. Quais são os principais aprendizados deste projeto?
+
+2. Quais resultados podem ser apresentados a partir deste projeto?
+
+===== CELL 118 [markdown] =====
+==> INSIRA SUA RESPOSTA ÀS PERGUNTAS 1 E 2 AQUI
+
+===== CELL 119 [markdown] =====
+### **Respostas para a Tarefa 4d. Conclusão**
+
+**1. Quais são os principais aprendizados deste projeto?**
+* **Multicolinearidade:** Identificamos forte correlação entre as métricas de engajamento do vídeo, especificamente entre as contagens de visualizações (`video_view_count`) e curtidas (`video_like_count`), com um coeficiente de Pearson de aproximadamente 0.86. Para atender aos pressupostos de ausência de multicolinearidade severa da regressão logística, optamos por descartar a variável de curtidas (`video_like_count`) antes de treinar o modelo, mantendo apenas as demais.
+* **Desempenho do Modelo:** O modelo de regressão logística alcançou uma acurácia geral de **67%** no conjunto de teste. Para a classe de usuários verificados, a precisão foi de **74%** com um recall de **52%**. Já para os usuários não verificados, a precisão foi de **63%** com um recall de **82%**. Isso indica que o modelo possui uma alta sensibilidade (recall) para identificar as contas não verificadas, embora cometa mais erros do tipo falso positivo para esta classe.
+* **Relação com o Tipo de Conteúdo e Engajamento:** O coeficiente estimado para `claim_status_opinion` é fortemente positivo (~1.70), confirmando de maneira robusta que o fato de o criador publicar uma opinião (em vez de uma alegação) está fortemente associado ao aumento nas chances de a conta ser verificada. Por outro lado, variáveis de engajamento contínuo (como contagem de visualizações, compartilhamentos e downloads) apresentaram coeficientes práticos extremamente próximos a zero, indicando influência direta marginal individual na chance de verificação do usuário.
+
+**2. Quais resultados podem ser apresentados a partir deste projeto?**
+* **Forte Associação com Opiniões:** Podemos reportar com alta confiança matemática para a liderança (Maika Abadi) que as contas verificadas no TikTok exibem uma fortíssima tendência a publicar vídeos de opiniões em vez de alegações factuais (*claims*).
+* **Direcionamento Estratégico para o Modelo Principal:** Como o objetivo final da organização é antecipar se um vídeo novo consiste em uma alegação para melhorar o fluxo de moderação de denúncias, saber que criadores verificados têm comportamento predominantemente opinativo torna-se um padrão estratégico valioso. Esse padrão pode ser codificado como regra de negócio inicial na triagem de denúncias ou incluído como um preditor de alto peso no modelo de aprendizado de máquina subsequente.
+
+===== CELL 120 [markdown] =====
+**Parabéns!** Você concluiu este laboratório. No entanto, você pode não notar uma marca de verificação verde ao lado deste item na plataforma do Coursera. Por favor, continue seu progresso independentemente da marcação. Basta clicar no ícone "salvar" no topo deste notebook para garantir que seu trabalho foi registrado.

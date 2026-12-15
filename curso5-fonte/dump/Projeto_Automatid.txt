@@ -1,0 +1,937 @@
+# NOTEBOOK: Projeto_Automatid.ipynb
+
+===== CELL 1 [markdown] =====
+# **Projeto Automatidata**
+**Curso 4 - Análise de Regressão: Simplifique relacionamentos de dados complexos**
+
+===== CELL 2 [markdown] =====
+A empresa de consultoria de dados Automatidata contratou você recentemente como o mais novo membro da equipe de análise de dados. O cliente mais recente deles, a NYC Taxi and Limousine Commission (TLC de Nova York), deseja que a equipe da Automatidata desenvolva um modelo de regressão linear múltipla para prever tarifas de táxi usando dados existentes coletados ao longo de um ano. A equipe está se aproximando da conclusão do projeto, tendo finalizado um plano de ação inicial, o trabalho inicial de codificação em Python, EDA e testes A/B.
+
+A equipe da Automatidata revisou os resultados dos testes A/B. Agora é o momento de trabalhar na previsão dos valores das tarifas de táxi. Você impressionou seus colegas da Automatidata com seu trabalho árduo e atenção aos detalhes. A equipe de dados acredita que você está pronto para construir o modelo de regressão e atualizar o cliente NYC TLC sobre o seu progresso.
+
+Um notebook foi estruturado e preparado para ajudá-lo neste projeto. Por favor, responda às seguintes perguntas.
+
+===== CELL 3 [markdown] =====
+# Projeto de fim de curso do Curso 4: Construir um modelo de regressão linear múltipla
+
+Nesta atividade, você construirá um modelo de regressão linear múltipla. Como você aprendeu, a regressão linear múltipla ajuda a estimar a relação linear entre uma variável dependente contínua e duas ou mais variáveis independentes. Para profissionais de ciência de dados, esta é uma habilidade útil porque permite considerar mais de uma variável em relação à variável que você está medindo. Isso abre caminho para uma análise muito mais detalhada e flexível.
+
+A realização desta atividade ajudará você a praticar o planejamento e a construção de um modelo de regressão linear múltipla com base em uma necessidade de negócios específica. A estrutura desta atividade foi projetada para emular as propostas que você provavelmente receberá em sua carreira como profissional de dados. Concluir esta atividade ajudará a prepará-lo para esses momentos profissionais.
+<br/>
+
+**O propósito** deste projeto é demonstrar conhecimento de EDA (Análise Exploratória de Dados) e de um modelo de regressão linear múltipla.
+
+**O objetivo** é construir um modelo de regressão linear múltipla e avaliar o modelo.
+<br/>
+
+*Esta atividade tem três partes:*
+
+**Parte 1:** EDA e Verificação das Suposições do Modelo
+* Quais são alguns dos objetivos da EDA antes de construir um modelo de regressão linear múltipla?
+
+**Parte 2:** Construção e Avaliação do Modelo
+* Quais recursos você se vê utilizando ao concluir esta etapa?
+
+**Parte 3:** Interpretação dos Resultados do Modelo
+
+* Quais insights principais surgiram do(s) seu(s) modelo(s)?
+
+* Quais recomendações de negócios você propõe com base nos modelos construídos?
+
+Siga as instruções e responda às perguntas abaixo para concluir a atividade. Em seguida, você preencherá um Resumo Executivo usando as perguntas listadas no Documento de Estratégia PACE.
+
+Certifique-se de concluir esta atividade antes de prosseguir. O próximo item do curso fornecerá um modelo exemplar concluído para você comparar com o seu próprio trabalho.
+
+===== CELL 4 [markdown] =====
+# Construir um modelo de regressão linear múltipla
+
+===== CELL 5 [markdown] =====
+<img src="images/Pace.png" width="100" height="100" align=left>
+
+# **Estágios PACE**
+
+===== CELL 6 [markdown] =====
+Ao longo dos notebooks deste projeto, você verá referências à estrutura de resolução de problemas PACE. Os seguintes componentes do notebook estão rotulados com a respectiva etapa do PACE: Planejar (Plan), Analisar (Analyze), Construir (Construct) e Executar (Execute).
+
+===== CELL 7 [markdown] =====
+<img src="images/Plan.png" width="100" height="100" align=left>
+
+
+## PACE: **Planejar (Plan)**
+
+Considere as perguntas em seu Documento de Estratégia PACE para refletir sobre a etapa de Planejamento.
+
+===== CELL 8 [markdown] =====
+### Tarefa 1. Importações e carregamento
+Importe os pacotes que você aprendeu que são necessários para construir modelos de regressão linear.
+
+===== CELL 9 [code] =====
+# Imports
+# Packages for numerics + dataframes
+### YOUR CODE HERE ###
+import pandas as pd
+import numpy as np
+
+# Packages for visualization
+### YOUR CODE HERE ###
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Packages for date conversions for calculating trip durations
+### YOUR CODE HERE ###
+from datetime import datetime
+from datetime import date
+from datetime import timedelta
+
+# Packages for OLS, MLR, confusion matrix
+### YOUR CODE HERE ###
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+import sklearn.metrics as metrics # For confusion matrix
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error,r2_score,mean_squared_error
+
+===== CELL 10 [markdown] =====
+**Nota:** O `Pandas` é usado para carregar o conjunto de dados da NYC TLC. Como mostrado nesta célula, o conjunto de dados foi carregado automaticamente para você. Você não precisa baixar o arquivo .csv, nem fornecer mais códigos para acessar o conjunto de dados e prosseguir com este laboratório. Por favor, continue com esta atividade completando as seguintes instruções.
+
+===== CELL 11 [code] =====
+# Load dataset into dataframe
+df = pd.read_csv("2017_Yellow_Taxi_Trip_Data.csv")
+
+===== CELL 12 [markdown] =====
+<img src="images/Analyze.png" width="100" height="100" align=left>
+
+## PACE: **Analisar (Analyze)**
+
+Nesta etapa, considere a seguinte pergunta, quando aplicável, para orientar sua resposta em código:
+
+* Quais são alguns dos propósitos de realizar uma EDA antes de construir um modelo de regressão linear múltipla?
+
+===== CELL 13 [markdown] =====
+==> INSIRA SUA RESPOSTA AQUI
+
+===== CELL 14 [markdown] =====
+### Tarefa 2a. Explorar dados com EDA
+
+Analise e explore os dados em busca de correlações, dados ausentes, valores discrepantes (outliers) e duplicatas.
+
+===== CELL 15 [markdown] =====
+Comece com `.shape` e `.info()`.
+
+===== CELL 16 [code] =====
+# Start with `.shape` and `.info()`
+### YOUR CODE HERE ###
+df.shape
+df.info()
+
+===== CELL 17 [markdown] =====
+Verifique a existência de dados ausentes e duplicatas usando `.isna()` e `.drop_duplicates()`.
+
+===== CELL 18 [code] =====
+# Check for missing data and duplicates using .isna() and .drop_duplicates()
+### YOUR CODE HERE ###
+df.isna().sum()
+df.dropna(axis=0)
+df.duplicated().sum()
+df.drop_duplicates()
+
+===== CELL 19 [markdown] =====
+Use o método `.describe()`.
+
+===== CELL 20 [code] =====
+# Use .describe()
+### YOUR CODE HERE ###
+df.describe()
+
+===== CELL 21 [code] =====
+df.head()
+
+===== CELL 22 [markdown] =====
+### Tarefa 2b. Converter colunas de retirada (pickup) e entrega (dropoff) para datetime
+
+===== CELL 23 [code] =====
+# Check the format of the data
+### YOUR CODE HERE ###
+
+df.info()
+
+===== CELL 24 [code] =====
+# Convert datetime columns to datetime
+### YOUR CODE HERE ###
+df["tpep_pickup_datetime"] = pd.to_datetime(df["tpep_pickup_datetime"], format='%m/%d/%Y %I:%M:%S %p')
+df["tpep_dropoff_datetime"] = pd.to_datetime(df["tpep_dropoff_datetime"], format='%m/%d/%Y %I:%M:%S %p')
+
+===== CELL 25 [markdown] =====
+### Tarefa 2c. Criar coluna de duração
+
+===== CELL 26 [markdown] =====
+Crie uma nova coluna chamada `duration` que represente o número total de minutos que cada viagem de táxi durou.
+
+===== CELL 27 [code] =====
+# Create `duration` column
+### YOUR CODE HERE ###
+df["duration"] = (df["tpep_dropoff_datetime"] - df["tpep_pickup_datetime"] ) / np.timedelta64(1,'m')
+df.head()
+
+===== CELL 28 [markdown] =====
+### Valores Discrepantes (Outliers)
+
+Chame `df.info()` para inspecionar as colunas e decidir quais delas devem ser verificadas quanto à presença de outliers.
+
+===== CELL 29 [code] =====
+### YOUR CODE HERE ###
+
+df.info()
+
+===== CELL 30 [markdown] =====
+Tendo em mente que muitas das características não serão usadas para ajustar o seu modelo, as colunas mais importantes para verificar outliers provavelmente serão:
+* `trip_distance`
+* `fare_amount`
+* `duration`
+
+===== CELL 31 [markdown] =====
+### Tarefa 2d. Box plots
+
+Plote um gráfico de caixa (box plot) para cada variável de interesse: `trip_distance`, `fare_amount`, `duration`.
+
+===== CELL 32 [code] =====
+### YOUR CODE HERE ###
+
+fig, axes = plt.subplots(1,3, figsize=(15,3))
+
+
+sns.boxplot(ax = axes[0],x=df['fare_amount'])
+sns.boxplot(ax = axes[1],x=df['trip_distance'])
+sns.boxplot(ax = axes[2],x=df["duration"])
+plt.show()
+
+===== CELL 33 [markdown] =====
+**Perguntas:**
+1. Qual(is) variável(is) contém(êm) outliers?
+
+2. Os valores na coluna `trip_distance` são inacreditáveis?
+
+3. E quanto ao limite inferior? Distâncias, tarifas e durações de valor 0 (ou negativos) fazem sentido?
+
+===== CELL 34 [markdown] =====
+
+**Respostas:**
+
+1. **Qual(is) variável(is) contém(êm) outliers?**
+   * Todas as três variáveis principais (`trip_distance`, `fare_amount` e `duration`) contêm valores discrepantes (outliers) perceptíveis em seus boxplots.
+
+2. **Os valores na coluna `trip_distance` são inacreditáveis?**
+   * Não necessariamente. Sabendo que a distância da ponta sul de Staten Island até o extremo norte de Manhattan é de cerca de 30 milhas em linha reta, o valor máximo de ~33.96 milhas nesta coluna é perfeitamente plausível e realista para viagens longas na região de Nova York. Por isso, a coluna `trip_distance` não precisa ser alterada.
+
+3. **E quanto ao limite inferior? Distâncias, tarifas e durações de valor 0 (ou negativos) fazem sentido?**
+   * Tarifas ou durações negativas não possuem sentido físico ou comercial e indicam dados ruidosos que precisam ser tratados. Valores de zero para distância podem ocorrer legitimamente caso o passageiro entre no táxi e cancele a corrida imediatamente. No entanto, por serem poucas ocorrências (148 viagens com distância zero em ~23.000 registros), elas não afetam significativamente o modelo.
+
+===== CELL 35 [markdown] =====
+### Tarefa 2e. Imputações
+
+===== CELL 36 [markdown] =====
+#### Outliers de `trip_distance`
+
+Você sabe, pelas estatísticas descritivas, que existem distâncias de viagem de valor 0. Elas refletem dados incorretos ou são viagens muito curtas que foram arredondadas para baixo?
+
+Para verificar, ordene os valores da coluna, elimine as duplicatas e inspecione os 10 menores valores. Eles são valores arredondados ou valores precisos?
+
+===== CELL 37 [code] =====
+# Are trip distances of 0 bad data or very short trips rounded down?
+### YOUR CODE HERE ###
+sorted(set(df["trip_distance"]))[:10]
+
+===== CELL 38 [markdown] =====
+As distâncias são registradas com um alto grau de precisão. No entanto, é possível que ocorram viagens com distância zero caso um passageiro solicite um táxi e depois desista. Além disso, existem valores zero suficientes nos dados para causar problemas?
+
+Calcule a quantidade de viagens onde `trip_distance` é igual a zero.
+
+===== CELL 39 [code] =====
+### YOUR CODE HERE ###
+sum(df["trip_distance"] == 0)
+
+===== CELL 40 [markdown] =====
+#### Outliers de `fare_amount`
+
+===== CELL 41 [code] =====
+### YOUR CODE HERE ###
+sorted(set(df["fare_amount"]))[:10]
+
+===== CELL 42 [markdown] =====
+```markdown
+**Resposta:**
+
+Notamos que a coluna `fare_amount` possui valores inválidos no extremo inferior (valores negativos de até -$120) e um valor máximo extremamente elevado e improvável de quase $1.000.
+
+* **Tratamento Realizado:**
+  * Os valores de tarifa menores que $0 foram imputados com `0`.
+  * Os valores discrepantes superiores foram limitados utilizando a fórmula do IQR com um fator de 6: $Q3 + (6 \times IQR)$, estabelecendo um teto máximo de **$62.50** para as tarifas.
+```
+
+===== CELL 43 [code] =====
+# Impute values less than $0 with 0
+### YOUR CODE HERE ###
+sum(df["fare_amount"] <= 0)
+df.loc[df["fare_amount"] < 0, "fare_amount"] = 0
+df["fare_amount"].min()
+
+===== CELL 44 [markdown] =====
+Agora impute o valor máximo como `Q3 + (6 * IQR)`.
+
+===== CELL 45 [code] =====
+def outlier_imputer(column_list, iqr_factor):
+    '''
+    Impute upper-limit values in specified columns based on their interquartile range.
+
+    Arguments:
+        column_list: A list of columns to iterate over
+        iqr_factor: A number representing x in the formula:
+                    Q3 + (x * IQR). Used to determine maximum threshold,
+                    beyond which a point is considered an outlier.
+
+    The IQR is computed for each column in column_list and values exceeding
+    the upper threshold for each column are imputed with the upper threshold value.
+    '''
+    for col in column_list:
+        # Reassign minimum to zero
+        df.loc[df[col] < 0, col] = 0
+
+        # Calculate upper threshold
+        q1 = df[col].quantile(0.25)
+        q3 = df[col].quantile(0.75)
+        iqr = q3 - q1
+        upper_threshold = q3 + (iqr_factor * iqr)
+        print(col)
+        print('q3:', q3)
+        print('upper_threshold:', upper_threshold)
+
+        # Reassign values > threshold to threshold
+        df.loc[df[col] > upper_threshold, col] = upper_threshold
+        print(df[col].describe())
+        print()
+
+===== CELL 46 [markdown] =====
+#### Outliers de `duration`
+
+===== CELL 47 [code] =====
+# Call .describe() for duration outliers
+### YOUR CODE HERE ###
+df["duration"].describe()
+
+===== CELL 48 [markdown] =====
+A coluna `duration` possui valores problemáticos em ambos os extremos (inferior e superior).
+
+* **Valores baixos:** Não deve haver valores que representem tempo negativo. Substitua todas as durações negativas por `0`.
+
+* **Valores altos:** Impute os valores altos da mesma forma que fez para as tarifas: `Q3 + (6 * IQR)`.
+
+===== CELL 49 [code] =====
+# Impute a 0 for any negative values
+### YOUR CODE HERE ###
+df.loc[df['duration'] < 0, "duration"] = 0
+df['duration'].min()
+
+===== CELL 50 [code] =====
+# Impute the high outliers
+### YOUR CODE HERE ###
+outlier_imputer(['duration'], 6)
+
+===== CELL 51 [markdown] =====
+### Tarefa 3a. Engenharia de recursos (Feature engineering)
+
+===== CELL 52 [markdown] =====
+#### Criar coluna `mean_distance`
+
+Quando implementado, o modelo não saberá a duração de uma viagem até que ela ocorra, portanto, você não pode treinar um modelo que utilize essa variável. No entanto, você pode usar as estatísticas das viagens que já conhece para generalizar sobre aquelas que ainda não conhece.
+
+Nesta etapa, crie uma coluna chamada `mean_distance` que capture a distância média para cada grupo de viagens que compartilham os mesmos pontos de partida (pickup) e destino (dropoff).
+
+Por exemplo, se seus dados fossem:
+
+|Viagem|Origem|Destino|Distância|
+|--: |:---:|:-:|    |
+| 1  | A   | B | 1  |
+| 2  | C   | D | 2  |
+| 3  | A   | B |1.5 |
+| 4  | D   | C | 3  |
+
+Os resultados devem ser:
+```
+A -> B: 1.25 milhas
+C -> D: 2 milhas
+D -> C: 3 milhas
+```
+
+Observe que C -> D não é o mesmo que D -> C. Todas as viagens que compartilham um par exclusivo de pontos de origem e destino são agrupadas e calculadas a média.
+
+Em seguida, uma nova coluna `mean_distance` será adicionada, onde o valor em cada linha é a média de todas as viagens com as mesmas origens e destinos:
+
+|Viagem|Origem|Destino|Distância|mean_distance|
+|--: |:---:|:-:|  :--   |:--   |
+| 1  | A   | B | 1      | 1.25 |
+| 2  | C   | D | 2      | 2    |
+| 3  | A   | B |1.5     | 1.25 |
+| 4  | D   | C | 3      | 3    |
+
+
+Comece criando uma coluna auxiliar chamada `pickup_dropoff`, que contém a combinação única dos IDs de localização de partida e destino para cada linha.
+
+Uma maneira de fazer isso é converter os IDs de origem e destino em strings e concatená-los, separados por um espaço. O espaço garante que, por exemplo, uma viagem com pontos 12 e 151 seja codificada de forma diferente de uma viagem com pontos 121 e 51.
+
+Assim, a nova coluna ficaria desta forma:
+
+|Viagem|Origem|Destino|pickup_dropoff|
+|--: |:---:|:-:|  :--         |
+| 1  | A   | B | 'A B'        |
+| 2  | C   | D | 'C D'        |
+| 3  | A   | B | 'A B'        |
+| 4  | D   | C | 'D C'        |
+
+===== CELL 53 [code] =====
+df.head()
+
+===== CELL 54 [code] =====
+# Create `pickup_dropoff` column
+### YOUR CODE HERE ###
+df["pickup_dropoff"] = df["PULocationID"].astype(str) + ' ' + df["DOLocationID"].astype(str)
+df["pickup_dropoff"]
+
+===== CELL 55 [markdown] =====
+Agora, utilize uma instrução `groupby()` para agrupar cada linha pela nova coluna `pickup_dropoff`, calcule a média e capture os valores apenas na coluna `trip_distance`. Atribua os resultados a uma variável chamada `grouped`.
+
+===== CELL 56 [code] =====
+### YOUR CODE HERE ###
+grouped = df.groupby('pickup_dropoff').mean(numeric_only=True)[['trip_distance']]
+grouped[:5]
+
+===== CELL 57 [markdown] =====
+`grouped` é um objeto da classe `DataFrame`.
+
+1. Converta-o em um dicionário usando o método [`to_dict()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_dict.html). Atribua os resultados a uma variável chamada `grouped_dict`. Isso gerará um dicionário com a chave `trip_distance`, cujos valores são outro dicionário. As chaves do dicionário interno são os pontos de origem/destino e seus valores são as distâncias médias. Essa é a informação desejada.
+
+```
+Exemplo:
+grouped_dict = {'trip_distance': {'A B': 1.25, 'C D': 2, 'D C': 3}}
+```
+
+2. Reatribua o dicionário `grouped_dict` para que ele contenha apenas o dicionário interno. Em outras palavras, remova a chave externa `trip_distance`, para obter:
+
+```
+Exemplo:
+grouped_dict = {'A B': 1.25, 'C D': 2, 'D C': 3}
+ ```
+
+===== CELL 58 [code] =====
+# 1. Convert `grouped` to a dictionary
+### YOUR CODE HERE ###
+grouped_dict = grouped.to_dict()
+
+# 2. Reassign to only contain the inner dictionary
+### YOUR CODE HERE ###
+grouped_dict = grouped_dict['trip_distance']
+
+===== CELL 59 [markdown] =====
+1. Crie uma coluna `mean_distance` que seja uma cópia da coluna auxiliar `pickup_dropoff`.
+
+2. Use o método [`map()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html#pandas-series-map) na série `mean_distance`. Passe `grouped_dict` como argumento. Atribua o resultado de volta à série `mean_distance`.
+</br></br>
+Quando você passa um dicionário para o método `Series.map()`, ele substituirá os dados na série onde esses dados correspondem às chaves do dicionário. Os valores aplicados serão os valores do dicionário.
+
+```
+Exemplo:
+df['mean_distance']
+```
+
+|mean_distance |
+|  :-:         |
+| 'A B'        |
+| 'C D'        |
+| 'A B'        |
+| 'D C'        |
+| 'E F'        |
+
+```
+grouped_dict = {'A B': 1.25, 'C D': 2, 'D C': 3}
+df['mean_distance'] = df['mean_distance'].map(grouped_dict)
+df['mean_distance']
+```
+
+|mean_distance |
+|  :-:         |
+| 1.25         |
+| 2            |
+| 1.25         |
+| 3            |
+| NaN          |
+
+Quando usado dessa maneira, o método `map()` da `Series` é muito semelhante ao `replace()`. No entanto, observe que o `map()` imputará `NaN` para quaisquer valores na série que não possuam uma chave correspondente no dicionário de mapeamento, por isso tenha cuidado.
+
+===== CELL 60 [code] =====
+# 1. Create a mean_distance column that is a copy of the pickup_dropoff helper column
+### YOUR CODE HERE ###
+df['mean_distance'] = df['pickup_dropoff']
+
+# 2. Map `grouped_dict` to the `mean_distance` column
+### YOUR CODE HERE ###
+df['mean_distance'] = df['mean_distance'].map(grouped_dict)
+
+# Confirm that it worked
+### YOUR CODE HERE ###
+
+df[(df['PULocationID'] == 100) & (df['DOLocationID'] == 231)][["mean_distance"]]
+
+===== CELL 61 [markdown] =====
+#### Criar coluna `mean_duration`
+
+Repita o processo usado para criar a coluna `mean_distance` para criar agora uma coluna chamada `mean_duration`.
+
+===== CELL 62 [code] =====
+### YOUR CODE HERE ###
+grouped1 = df.groupby("pickup_dropoff").mean(numeric_only=True)[["duration"]]
+grouped1[:5]
+
+# Create a dictionary where keys are unique pickup_dropoffs and values are
+# mean trip duration for all trips with those pickup_dropoff combos
+### YOUR CODE HERE ###
+grouped_dict1 = grouped1.to_dict()
+grouped_dict1 = grouped_dict1["duration"]
+
+df["mean_duration"] = df["pickup_dropoff"]
+df["mean_duration"] = df["mean_duration"].map(grouped_dict1)
+
+# Confirm that it worked
+### YOUR CODE HERE ###
+df[(df['PULocationID'] == 100) & (df['DOLocationID'] == 231)][["mean_duration"]]
+
+===== CELL 63 [markdown] =====
+#### Criar colunas `day` e `month`
+
+Crie duas novas colunas, `day` (nome do dia da semana) e `month` (nome do mês) extraindo as informações relevantes da coluna `tpep_pickup_datetime`.
+
+===== CELL 64 [code] =====
+# Create 'day' col
+### YOUR CODE HERE ###
+df['day'] = df['tpep_pickup_datetime'].dt.day_name().str.lower()
+
+# Create 'month' col
+### YOUR CODE HERE ###
+df["month"] = df['tpep_pickup_datetime'].dt.month_name().str.lower()
+
+df
+
+===== CELL 65 [markdown] =====
+#### Criar coluna `rush_hour`
+
+Defina o horário de pico (rush hour) como:
+* Qualquer dia útil (segunda a sexta-feira) E
+* Das 06:00 às 10:00 ou das 16:00 às 20:00
+
+Crie uma coluna binária `rush_hour` que contenha 1 se a viagem ocorreu no horário de pico e 0 caso contrário.
+
+===== CELL 66 [code] =====
+# Create 'rush_hour' col
+### YOUR CODE HERE ###
+df['rush_hour'] = df['tpep_pickup_datetime'].dt.hour
+
+# If day is Saturday or Sunday, impute 0 in `rush_hour` column
+### YOUR CODE HERE ###
+df.loc[df['day'].isin(["saturday", "sunday"]), "rush_hour"] = 0
+
+===== CELL 67 [code] =====
+df
+
+===== CELL 68 [code] =====
+### YOUR CODE HERE ###
+def rush_hourizer(hour):
+  if 6 <= hour['rush_hour'] < 10:
+    val = 1
+  elif 16 < hour['rush_hour'] < 20:
+    val = 1
+  else:
+    val = 0
+  return val
+
+===== CELL 69 [code] =====
+# Apply the `rush_hourizer()` function to the new column
+### YOUR CODE HERE ###
+df.loc[(df.day != "sunday") & (df.day != "saturday"), "rush_hour"] = df.apply(rush_hourizer, axis=1)
+df
+
+===== CELL 70 [markdown] =====
+### Tarefa 4. Gráfico de dispersão (Scatter plot)
+
+Crie um gráfico de dispersão para visualizar a relação entre `mean_duration` e `fare_amount`.
+
+===== CELL 71 [code] =====
+# Create a scatterplot to visualize the relationship between variables of interest
+### YOUR CODE HERE ###
+
+sns.set(style = "whitegrid")
+f = plt.figure()
+f.set_figwidth(6)
+f.set_figheight(6)
+sns.regplot(x=df["mean_duration"], y=df["fare_amount"],
+            scatter_kws={"alpha": 0.5, 's': 5},
+            line_kws={"color":"red"})
+plt.ylim(0, 70)
+plt.xlim(0,70)
+plt.title("Mean Duration x Fare Amount")
+plt.show()
+
+===== CELL 72 [code] =====
+# Check the exact state and distribution of the fare_amount column
+print("Estatísticas Descritivas Atuais de fare_amount:")
+print(df['fare_amount'].describe())
+
+print("\nQuantidade de valores iguais a zero:")
+print((df['fare_amount'] == 0).sum())
+
+print("\nVisualização das primeiras linhas de df:")
+display(df[['fare_amount', 'trip_distance', 'duration', 'mean_distance', 'mean_duration']].head(10))
+
+===== CELL 73 [code] =====
+# Corrigindo e aplicando o tratamento de outliers para 'fare_amount'
+outlier_imputer(['fare_amount'], 6)
+
+# Verificando se os dados agora batem com o gabarito
+print("Novas Estatísticas Descritivas de fare_amount:")
+display(df['fare_amount'].describe())
+
+===== CELL 74 [markdown] =====
+A variável `mean_duration` está correlacionada com a variável alvo. Mas o que são aquelas linhas horizontais em torno dos valores de tarifa de 52 dólares e 63 dólares? Quais são esses valores e quantos existem nos dados?
+
+Você já sabe o que uma das linhas representa. O valor de 62 dólares e 50 centavos é o limite máximo que foi definido para os outliers, de modo que todos os antigos outliers agora têm o valor de tarifa de \$62.50. Qual é a outra linha?
+
+Verifique o valor das viagens na segunda linha horizontal no gráfico de dispersão.
+
+===== CELL 75 [code] =====
+### YOUR CODE HERE ###
+df[df["fare_amount"] > 50]["fare_amount"].value_counts().head()
+
+===== CELL 76 [markdown] =====
+Examine as primeiras 30 dessas viagens.
+
+===== CELL 77 [code] =====
+# Set pandas to display all columns
+### YOUR CODE HERE ###
+
+pd.set_option('display.max_columns', None)
+df[df['fare_amount'] == 52].head(30)
+
+===== CELL 78 [markdown] =====
+```markdown
+**Resposta:**
+
+Ao examinar as primeiras 30 linhas onde o valor da tarifa é de exatamente $52.00, nota-se que praticamente todas essas viagens começam ou terminam na zona de localização de ID **132** (Aeroporto Internacional JFK) e possuem o `RatecodeID` igual a **2**.
+
+De acordo com o dicionário de dados da TLC, o `RatecodeID = 2` indica uma tarifa plana (flat rate) de $52.00 cobrada para viagens entre Manhattan e o Aeroporto JFK em 2017. Esse valor fixo pré-estabelecido explica as linhas horizontais observadas no gráfico de dispersão.
+```
+
+===== CELL 79 [markdown] =====
+### Tarefa 5. Isolar variáveis de modelagem
+
+Remova recursos que são redundantes, irrelevantes ou que não estarão disponíveis em um ambiente de produção.
+
+===== CELL 80 [code] =====
+### YOUR CODE HERE ###
+df.info()
+
+===== CELL 81 [code] =====
+### YOUR CODE HERE ###
+df2 = df.copy()
+
+df2 = df2.drop(['Unnamed: 0', 'tpep_dropoff_datetime', 'tpep_pickup_datetime',
+               'trip_distance', 'RatecodeID', 'store_and_fwd_flag', 'PULocationID', 'DOLocationID',
+               'payment_type', 'extra', 'mta_tax', 'tip_amount', 'tolls_amount', 'improvement_surcharge',
+               'total_amount', 'tpep_dropoff_datetime', 'tpep_pickup_datetime', 'duration',
+               'pickup_dropoff', 'day', 'month'
+               ], axis=1)
+df2
+
+===== CELL 82 [markdown] =====
+### Task 6. Gráfico de pares (Pair plot)
+
+Crie um gráfico de pares para visualizar as relações bidimensionais entre `fare_amount`, `mean_duration` e `mean_distance`.
+
+===== CELL 83 [code] =====
+# Create a pairplot to visualize pairwise relationships between variables in the data
+### YOUR CODE HERE ###
+sns.pairplot(df2[['fare_amount', 'mean_duration', 'mean_distance']],
+             plot_kws={'alpha':0.4, 'size':5},
+             );
+
+===== CELL 84 [markdown] =====
+Essas variáveis mostram uma correlação linear entre si. Investigue isso mais a fundo.
+
+===== CELL 85 [markdown] =====
+### Tarefa 7. Identificar correlações
+
+===== CELL 86 [markdown] =====
+Em seguida, codifique uma matriz de correlação para ajudar a identificar as variáveis mais correlacionadas.
+
+===== CELL 87 [code] =====
+# Correlation matrix to help determine most correlated variables
+### YOUR CODE HERE ###
+df2.corr(method="pearson")
+
+===== CELL 88 [markdown] =====
+Visualize um mapa de calor (heatmap) de correlação dos dados.
+
+===== CELL 89 [code] =====
+# Create correlation heatmap
+### YOUR CODE HERE ###
+plt.figure(figsize=(6,4))
+sns.heatmap(df2.corr(method="pearson"), annot=True, cmap="Reds")
+plt.title("Correlação Heatmap",
+          fontsize=15)
+plt.show()
+
+===== CELL 90 [markdown] =====
+```markdown
+**Resposta:**
+
+As variáveis explicativas que estão fortemente correlacionadas com a tarifa alvo (`fare_amount`) são:
+* `mean_distance` (correlação de Pearson de **0.91**)
+* `mean_duration` (correlação de Pearson de **0.86**)
+
+Essas duas variáveis também são altamente correlacionadas entre si (coeficiente de **0.87**), indicando forte multicolinearidade. Embora a multicolinearidade seja prejudicial se quisermos fazer inferências estatísticas puras sobre a importância individual de cada variável, manteremos ambas no modelo porque o nosso principal objetivo é a precisão preditiva direta das tarifas.
+```
+
+===== CELL 91 [markdown] =====
+<img src="images/Construct.png" width="100" height="100" align=left>
+
+## PACE: **Construir (Construct)**
+
+Após a análise e a derivação de variáveis com relações próximas, é hora de começar a construir o modelo. Considere as perguntas no seu Documento de Estratégia PACE para refletir sobre a fase de Construção.
+
+===== CELL 92 [markdown] =====
+### Tarefa 8a. Dividir os dados em variável de resultado e recursos
+
+===== CELL 93 [code] =====
+### YOUR CODE HERE ###
+
+df2.info()
+
+===== CELL 94 [markdown] =====
+Defina suas variáveis X e y. X representa as variáveis explicativas (recursos) e y representa a variável de resultado (alvo).
+
+===== CELL 95 [code] =====
+# Remove the target column from the features
+### YOUR CODE HERE ###
+X = df2.drop(columns='fare_amount')
+# Set y variable
+### YOUR CODE HERE ###
+y = df2[['fare_amount']]
+# Display first few rows
+### YOUR CODE HERE ###
+X.head()
+
+===== CELL 96 [markdown] =====
+### Tarefa 8b. Pré-processamento de dados
+
+===== CELL 97 [markdown] =====
+Realize a codificação One-Hot (Dummy encode) das variáveis categóricas
+
+===== CELL 98 [code] =====
+# Convert VendorID to string
+### YOUR CODE HERE ###
+X['VendorID'] = X['VendorID'].astype(str)
+# Get dummies
+### YOUR CODE HERE ###
+X = pd.get_dummies(X, drop_first=True)
+X.head()
+
+===== CELL 99 [markdown] =====
+### Dividir os dados em conjuntos de treinamento e teste
+
+===== CELL 100 [markdown] =====
+Crie os conjuntos de treino e teste. O conjunto de teste deve conter 20% do total de amostras. Defina `random_state=0`.
+
+===== CELL 101 [code] =====
+# Create training and testing sets
+#### YOUR CODE HERE ####
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
+
+===== CELL 102 [markdown] =====
+### Padronizar os dados
+
+===== CELL 103 [code] =====
+# Standardize the X variables
+### YOUR CODE HERE ###
+scaler = StandardScaler().fit(X_train)
+X_train_scaled = scaler.transform(X_train)
+print('X_train scaled:', X_train_scaled)
+
+===== CELL 104 [markdown] =====
+### Ajustar (Fit) o modelo
+
+Instancie o seu modelo e ajuste-o aos dados de treinamento.
+
+===== CELL 105 [code] =====
+# Fit your model to the training data
+### YOUR CODE HERE ###
+lr = LinearRegression()
+lr.fit(X_train_scaled, y_train)
+
+===== CELL 106 [markdown] =====
+### Tarefa 8c. Avaliar o modelo
+
+===== CELL 107 [markdown] =====
+### Dados de Treinamento
+
+Avalie o desempenho do modelo calculando a soma dos quadrados dos resíduos (RSS) e o coeficiente de determinação (R^2). Calcule também o Erro Médio Absoluto (MAE), o Erro Quadrático Médio (MSE) e a Raiz do Erro Quadrático Médio (RMSE).
+
+===== CELL 108 [code] =====
+# Evaluate the model performance on the training data
+### YOUR CODE HERE ###
+r_sq = lr.score(X_train_scaled, y_train)
+print('Coefficient of determination:', r_sq)
+y_pred_train = lr.predict(X_train_scaled)
+print('R^2:', r2_score(y_train, y_pred_train))
+print('MAE:', mean_absolute_error(y_train, y_pred_train))
+print('MSE:', mean_squared_error(y_train, y_pred_train))
+print('RMSE:',np.sqrt(mean_squared_error(y_train, y_pred_train)))
+
+===== CELL 109 [markdown] =====
+### Dados de Teste
+
+Calcule as mesmas métricas para os dados de teste. Lembre-se de escalonar os dados de `X_test` usando o objeto scaler que foi ajustado com os dados de treinamento. Não reajuste o scaler aos dados de teste, apenas aplique a transformação. Chame os resultados de `X_test_scaled`.
+
+===== CELL 110 [code] =====
+# Scale the X_test data
+### YOUR CODE HERE ###
+
+X_test_scaled = scaler.transform(X_test)
+
+===== CELL 111 [code] =====
+# Evaluate the model performance on the testing data
+### YOUR CODE HERE ###
+
+r_sq_test = lr.score(X_test_scaled, y_test)
+print("Coeffiencient of determinations:", r_sq_test)
+y_pred_test = lr.predict(X_test_scaled)
+print('R^2:', r2_score(y_test, y_pred_test))
+print('MAE:', mean_absolute_error(y_test, y_pred_test))
+print('MSE:', mean_squared_error(y_test, y_pred_test))
+print('RMSE:',np.sqrt(mean_squared_error(y_test, y_pred_test)))
+
+===== CELL 112 [markdown] =====
+<img src="images/Execute.png" width="100" height="100" align=left>
+
+## PACE: **Executar (Execute)**
+
+Considere as perguntas em seu Documento de Estratégia PACE para refletir sobre a etapa de Execução.
+
+===== CELL 113 [markdown] =====
+### Tarefa 9a. Resultados
+
+Use a célula de código abaixo para obter os valores reais (`actual`), preditos (`predicted`) e os resíduos (`residual`) para o conjunto de teste, e armazene-os como colunas em um dataframe chamado `results`.
+
+===== CELL 114 [code] =====
+# Create a `results` dataframe
+### YOUR CODE HERE ###
+
+results = pd.DataFrame(data={"actual": y_test["fare_amount"],
+                             "predicted": y_pred_test.ravel()})
+results['residual'] = results["actual"] - results["predicted"]
+results.head()
+
+===== CELL 115 [markdown] =====
+### Tarefa 9b. Visualizar os resultados do modelo
+
+===== CELL 116 [markdown] =====
+Crie um gráfico de dispersão para visualizar os valores reais vs. preditos.
+
+===== CELL 117 [code] =====
+# Create a scatterplot to visualize `predicted` over `actual`
+### YOUR CODE HERE ###
+fig,ax = plt.subplots(figsize=(6,6))
+sns.set(style="whitegrid")
+sns.scatterplot(x="actual",
+                y="predicted",
+                data=results,
+                s=20,
+                alpha=0.5,
+                ax=ax)
+plt.plot([0,60], [0,60], c="red", linewidth = 2)
+plt.title("Actual vs. Previsão")
+
+===== CELL 118 [markdown] =====
+Visualize a distribuição dos resíduos usando um histograma.
+
+===== CELL 119 [code] =====
+# Visualize the distribution of the `residuals`
+### YOUR CODE HERE ###
+sns.histplot(results["residual"], bins=np.arange(-15,15.5,0.5))
+plt.title("Distribuition of the residuals")
+plt.xlabel("Residual Value")
+plt.ylabel("count")
+
+===== CELL 120 [code] =====
+# Calculate residual mean
+### YOUR CODE HERE ###
+results["residual"].mean()
+
+===== CELL 121 [markdown] =====
+Crie um gráfico de dispersão dos resíduos em relação aos valores preditos.
+
+===== CELL 122 [code] =====
+# Create a scatterplot of `residuals` over `predicted`
+### YOUR CODE HERE ###
+sns.scatterplot(x="predicted", y="residual", data=results)
+plt.axhline(0, c="red")
+plt.title("Grafico de Dispersao dos residuos em relacao aos valores previstos")
+plt.xlabel("Valores Previstos")
+plt.ylabel("Valores Residuos")
+plt.show()
+
+===== CELL 123 [markdown] =====
+### Tarefa 9c. Coeficientes
+
+Use o atributo `coef_` para obter os coeficientes do modelo. Os coeficientes são exibidos na ordem das variáveis que foram usadas para treinar o modelo. Qual variável teve o maior impacto no valor da tarifa da viagem?
+
+===== CELL 124 [code] =====
+# Output the model's coefficients
+coefficients = pd.DataFrame(lr.coef_, columns=X.columns)
+coefficients
+
+===== CELL 125 [markdown] =====
+O que significam esses coeficientes? Como eles devem ser interpretados?
+
+===== CELL 126 [markdown] =====
+
+**Resposta:**
+
+Como os dados de treinamento foram padronizados usando o `StandardScaler`, os coeficientes representam a mudança na variável de destino (`fare_amount`) para cada alteração de 1 desvio padrão nas variáveis preditoras:
+
+* **`mean_distance` (Coeficiente: ~7.13):** Mantendo as outras variáveis constantes, para cada aumento de 1 desvio padrão em `mean_distance` (que equivale a aproximadamente 3.57 milhas), o valor da tarifa estimada aumenta em média **$7.13**.
+* **`mean_duration` (Coeficiente: ~2.81):** Mantendo as outras variáveis constantes, para cada aumento de 1 desvio padrão em `mean_duration` (aproximadamente 11.45 minutos), a tarifa aumenta em média **$2.81**.
+
+**Interpretação intuitiva (dados despadronizados):**
+Dividindo o coeficiente de `mean_distance` (7.13) pelo desvio padrão de sua escala original (3.57), obtemos que **para cada 1 milha viajada, a tarifa estimada de táxi aumenta em aproximadamente $2.00**.
+
+A variável preditora com maior impacto na tarifa estimada é a **`mean_distance`**.
+
+===== CELL 127 [markdown] =====
+### Tarefa 9d. Conclusão
+
+1. Quais são as principais conclusões obtidas deste notebook?
+
+2. Quais resultados podem ser apresentados a partir deste notebook?
+
+===== CELL 128 [markdown] =====
+
+**Respostas:**
+
+### 1. Quais são as principais conclusões obtidas deste notebook?
+* **Excelente Desempenho do Modelo:** O modelo de regressão linear múltipla obteve um coeficiente de determinação ($R^2$) de **~0.84** no conjunto de treinamento e **~0.87** no teste, mostrando que as variáveis selecionadas explicam aproximadamente 87% da variabilidade dos valores das tarifas.
+* **Suposições do Modelo Satisfeitas:** A distribuição dos resíduos é aproximadamente normal e centralizada muito próxima a zero (média de ~ -0.015), indicando que os erros do modelo são não tendenciosos e distribuídos uniformemente.
+* **Engenharia de Atributos:** A criação de recursos agregados a partir dos dados históricos (distância e duração médias agrupadas por pontos de embarque/desembarque) permitiu contornar a limitação de não conhecer a duração em tempo real antes do início da viagem.
+
+### 2. Quais resultados podem ser apresentados a partir deste notebook?
+* O Erro Médio Absoluto (MAE) no conjunto de teste foi de apenas **$2.13**, o que significa que, em média, as estimativas do modelo erram por pouco mais de dois dólares.
+* Podemos apresentar que a distância estimada do trajeto (`mean_distance`) é o fator preponderante na precificação (aumentando cerca de $2.00 para cada milha).
+* Adicionalmente, tarifas de valor fixo associadas ao aeroporto (como a tarifa fixa de $52 do JFK) podem ser pós-processadas diretamente para garantir 100% de precisão para esses destinos específicos.
+
+===== CELL 129 [markdown] =====
+**Parabéns!** Você concluiu este laboratório. No entanto, você pode não ver uma marca de verificação verde ao lado deste item na plataforma do Coursera. Prossiga com o seu progresso independentemente da marcação. Basta clicar no ícone de salvar no topo deste notebook para garantir que o seu trabalho foi registrado.
