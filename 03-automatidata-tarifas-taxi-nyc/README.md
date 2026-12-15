@@ -2,7 +2,7 @@
 
 > Pipeline integrado de análise de dados que une os projetos de fim de curso da Automatidata no **Certificado Profissional Google Advanced Data Analytics** (Coursera).
 
-**📓 [Notebook completo](notebooks/automatidata_pipeline_integrado.ipynb)** · **📄 [Relatório executivo (PDF)](reports/relatorio_executivo_automatidata.pdf)** · **🗂️ [Dados](data/2017_Yellow_Taxi_Trip_Data.csv)**
+**📓 [Notebook completo](notebooks/automatidata_pipeline_integrado.ipynb)** · **📄 [Relatório executivo (4 páginas)](reports/relatorio_executivo_automatidata.pdf)** · **🗂️ [Dados](data/2017_Yellow_Taxi_Trip_Data.csv)**
 
 ---
 
@@ -55,7 +55,7 @@ A TLC quer um **modelo de regressão que estime a tarifa de uma corrida antes de
 
 <img src="../assets/pace/Pace.png" width="80" align="left">
 
-Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*Plan, Analyze, Construct, Execute*) e termina com um resumo executivo. Esse resumo corresponde a uma página do [relatório](reports/relatorio_executivo_automatidata.pdf).
+Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*Plan, Analyze, Construct, Execute*) e termina com um resumo executivo. O [relatório](reports/relatorio_executivo_automatidata.pdf) tem **4 páginas** (uma por etapa, incluindo a regressão linear múltipla).
 <br clear="left">
 
 | Etapa | Curso | Pergunta | Técnicas |
@@ -184,7 +184,13 @@ Cada etapa corresponde a um curso do certificado, segue o framework **PACE** (*P
 | Treino | 0,840 | 2,19 | 4,23 |
 | Teste | **0,868** | **2,13** | 3,79 |
 
-`mean_distance` e `mean_duration` dominam os coeficientes; a faixa de US$ 52 (JFK / Ratecode 2) permanece visível nos resíduos.
+`mean_distance` e `mean_duration` dominam os coeficientes; a faixa de US$ 52 (JFK / Ratecode 2) permanece visível nos resíduos. No relatório: **R² 0,87 · MAE 2,1 · RMSE 3,8**.
+
+<details open>
+<summary><b>📄 Slide do relatório — Etapa 4</b></summary>
+<br>
+<img src="reports/slides/etapa4.png" width="700">
+</details>
 
 ---
 
@@ -226,8 +232,8 @@ jupyter notebook notebooks/automatidata_pipeline_integrado.ipynb
 ├── data/2017_Yellow_Taxi_Trip_Data.csv
 ├── notebooks/automatidata_pipeline_integrado.ipynb   # pipeline completo, já executado
 ├── reports/
-│   ├── relatorio_executivo_automatidata.pdf          # etapas 1–3
-│   └── slides/etapa1-3.png
+│   ├── relatorio_executivo_automatidata.pdf          # 4 páginas (inspeção → regressão)
+│   └── slides/etapa1-4.png
 └── images/                                           # gráficos exportados pelo notebook
 ```
 
